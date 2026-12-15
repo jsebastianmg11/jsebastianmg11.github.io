@@ -1,0 +1,33 @@
+---
+// Signal replay: a recorded PLC cycle drawn on two canvases (gantry side view + signal traces),
+// with Play, a time slider and a jump to the emergency stop.
+// The data comes from src/data/replay-sample.ts; the drawing script is src/scripts/replay.ts.
+import { replay } from "../data/replay-sample";
+---
+<div class="max-w-none" data-replay>
+  <div class="border border-stage-line bg-stage">
+    <canvas class="block h-[170px] w-full border-b border-line" data-replay-rig aria-label="Side view of the gantry at the selected time"></canvas>
+    <canvas class="block h-[262px] w-full" data-replay-lanes aria-label="Signals over time: state, X position, Z position, gripper, part detected, emergency stop"></canvas>
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-line px-3.5 py-3">
+      <button class="btn btn-primary btn-sm cursor-pointer disabled:cursor-default disabled:opacity-60" type="button" disabled data-replay-play>Play</button>
+      <input class="min-w-40 flex-1 accent-accent" type="range" min="0" max={replay.duration} step="0.02" value={replay.startAt} disabled aria-label="Time" data-replay-scrub />
+      <span class="min-w-[22ch] font-mono text-[13px] tabular-nums" data-replay-now></span>
+      <button class="btn btn-sm cursor-pointer disabled:cursor-default disabled:opacity-60" type="button" disabled data-replay-estop>Jump to the emergency stop</button>
+    </div>
+  </div>
+  <noscript><p class="mt-2.5 font-mono text-xs text-muted">The replay needs JavaScript.</p></noscript>
+  <p class="mt-2.5 font-mono text-xs text-muted">Drag the slider. At 10.9 s the emergency stop is pressed with a part in the air: the axes freeze and the gripper stays closed.</p>
+</div>
+
+<script>
+  // Load the replay script only when the panel comes on screen (like Astro's client:visible).
+  const root = document.querySelector<HTMLElement>("[data-replay]");
+  if (root) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      import("../scripts/replay").then((m) => m.mountReplay(root));
+    }, { rootMargin: "200px" });
+    io.observe(root);
+  }
+</script>
