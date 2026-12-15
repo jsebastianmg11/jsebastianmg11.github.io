@@ -49,9 +49,27 @@
   --ok: #0E8F56; --stop: #C9343A;
 }
 
+/* light:... applies a class only while the light theme is on. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Drawing label: small mono caps, used in the title block, cards and facts. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem; /* 12px */
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 body {
   background: var(--bg);
   color: var(--ink);
   font-size: 1.0625rem; /* 17px */
   line-height: 1.6;
+}
+
+/* Visible keyboard focus in the accent color, on every link and button. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
