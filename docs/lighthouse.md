@@ -17,6 +17,8 @@ phone on slow 4G). One block of rows per milestone; older rows are kept.
 | 2026-12-15 | Sample complete          | About      | Desktop | 100  | 100  | 100 | 100 | 0.4 s | 0     | 172 KiB |
 | 2026-12-15 | About photo priority     | About      | Mobile  | 100  | 100  | 100 | 100 | 1.0 s | 0.023 | 177 KiB |
 | 2026-12-15 | About photo priority     | About      | Desktop | 100  | 100  | 100 | 100 | 0.3 s | 0     | 172 KiB |
+| 2026-12-15 | Interactive arm (C5)     | Home       | Mobile  | 96   | 100  | 100 | 100 | 1.0 s | 0     | 331 KiB |
+| 2026-12-15 | Interactive arm (C5)     | Home       | Desktop | 100  | 100  | 100 | 100 | 0.4 s | 0.003 | 323 KiB |
 
 ## Known, accepted warnings
 

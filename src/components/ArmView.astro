@@ -73,16 +73,32 @@ const joints = [
 </div>
 
 <script>
-  // Load the 3D arm only when the stage is on screen, and never with reduced motion:
-  // the static drawing stays for those visitors (and if WebGL is missing).
+  // Load the 3D arm only when the stage is on screen AND the visitor has interacted
+  // (or the page has been quiet for 3 s), so it never competes with the first load.
+  // Never with reduced motion: the static drawing stays (also if WebGL is missing).
   const view = document.querySelector<HTMLElement>("[data-arm-view]");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (view && !reduced) {
+    let visible = false, ready = false, started = false;
+    const start = () => {
+      if (started || !visible || !ready) return;
+      started = true;
+      import("../scripts/arm").then((m) => m.mountArm(view));
+    };
+    const onReady = () => {
+      ready = true;
+      start();
+    };
+    for (const e of ["pointermove", "pointerdown", "touchstart", "scroll", "keydown"]) {
+      addEventListener(e, onReady, { once: true, passive: true });
+    }
+    addEventListener("load", () => setTimeout(() => {
+      if ("requestIdleCallback" in window) requestIdleCallback(onReady);
+      else onReady();
+    }, 3000));
     const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        io.disconnect();
-        import("../scripts/arm").then((m) => m.mountArm(view));
-      }
+      visible = entries.some((e) => e.isIntersecting);
+      start();
     });
     io.observe(view);
   }

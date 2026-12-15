@@ -162,12 +162,12 @@ export function mountArm(view: HTMLElement): void {
   const BATCH = 4, GAP = 0.42, DROP_HEIGHT = 0.6, DROP_MS = 350, DROP_STAGGER = 80;
   let lastSpots: Vector3[] = [];
   const spawnBatch = (dropFrom: number | null) => {
-    // Random spots in a ring in front of the arm (1.0-1.8 m from the base, inside the reach),
-    // GAP apart, away from the box and, if possible, off the previous batch's spots.
+    // Random spots on a ring all around the arm (1.0-1.8 m from the base, any direction,
+    // inside the reach), GAP apart, away from the box and, if possible, off the previous batch's spots.
     const spots: Vector3[] = [];
     const clear = (v: Vector3, list: Vector3[]) => list.every((s) => Math.hypot(s.x - v.x, s.z - v.z) >= GAP);
     for (let tries = 0; spots.length < BATCH && tries < 500; tries++) {
-      const r = 1.0 + Math.random() * 0.8, a = 1.25 + Math.random() * 2.3;
+      const r = 1.0 + Math.random() * 0.8, a = Math.random() * 2 * Math.PI;
       const v = new Vector3(r * Math.cos(a), 0, -r * Math.sin(a));
       if (Math.hypot(v.x - BOX.x, v.z - BOX.z) < 0.8 || !clear(v, spots)) continue;
       if (tries < 300 && !clear(v, lastSpots)) continue; // relax only if the ring is crowded
