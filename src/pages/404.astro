@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHead from "../components/PageHead.astro";
+---
+<BaseLayout title="Sheet not found · Sebastian Mejia">
+  <PageHead
+    label="Error 404"
+    title="This sheet is not in the set."
+    intro="The page may have moved, or the link has a typo. Every drawing is listed in the index."
+  >
+    <div class="flex flex-wrap gap-2.5">
+      <a class="btn btn-primary" href="/work">Open the drawing index</a>
+      <a class="btn" href="/">Back to home</a>
+    </div>
+  </PageHead>
+</BaseLayout>
