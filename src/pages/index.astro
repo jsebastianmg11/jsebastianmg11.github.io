@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import { sheetCount } from "../data/projects";
 import PhotoSlot from "../components/PhotoSlot.astro";
+import ArmView from "../components/ArmView.astro";
 import portrait from "../assets/portrait.jpeg";
 
 const profiles = [
@@ -15,7 +17,7 @@ const proof = [
   { label: "Explained", title: "Every page says what failed.", text: "What went wrong, why, and what I would do next." },
 ];
 ---
-<BaseLayout>
+<BaseLayout drawing="Home" sheet={`00 of ${sheetCount}`}>
   <div class="grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] border-b border-line">
     <section class="flex flex-col gap-5.5 px-5 pt-13 pb-9 border-b border-line md:border-b-0">
       <span class="label">Robotics · AI · Industrial automation</span>
@@ -32,6 +34,7 @@ const proof = [
       </p>
       <div class="flex flex-wrap gap-2.5">
         <a class="btn btn-primary" href="/work">See the work</a>
+        <a class="btn" href="/about#resume">Resume</a>
         {profiles.map((p) => (
           <a class="btn" href={p.href} target="_blank" rel="noopener">
             {p.label}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span>
@@ -39,23 +42,7 @@ const proof = [
         ))}
       </div>
     </section>
-    <div class="stage relative min-h-[430px] md:border-l border-line">
-      <svg class="absolute inset-0 size-full" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <g fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.5" stroke-linejoin="round">
-          <path d="M270 300 L352 176 L372 190 L290 314 Z" />
-          <path d="M362 183 L470 214 L465 236 L357 205 Z" />
-          <path d="M468 225 L508 268 L494 280 L454 237 Z" />
-        </g>
-        <g fill="var(--panel2)" stroke="var(--draw)" stroke-width="1.5">
-          <ellipse cx="270" cy="372" rx="70" ry="16" />
-          <rect x="250" y="300" width="40" height="70" />
-          <circle cx="270" cy="300" r="14" />
-          <circle cx="362" cy="183" r="12" />
-          <circle cx="468" cy="225" r="10" />
-        </g>
-      </svg>
-      <span class="label absolute left-3.5 top-3">View A</span>
-    </div>
+    <ArmView />
   </div>
   <section aria-label="What every project includes" class="grid md:grid-cols-3 gap-px bg-line border-t-2 border-accent">
     {proof.map((p) => (
