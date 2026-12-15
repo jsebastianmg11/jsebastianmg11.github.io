@@ -15,6 +15,8 @@ phone on slow 4G). One block of rows per milestone; older rows are kept.
 | 2026-12-15 | Sample complete          | Case study | Desktop | 100  | 100  | 100 | 100 | 0.3 s | 0     | 179 KiB |
 | 2026-12-15 | Sample complete          | About      | Mobile  | 100  | 100  | 100 | 100 | 1.7 s | 0.023 | 177 KiB |
 | 2026-12-15 | Sample complete          | About      | Desktop | 100  | 100  | 100 | 100 | 0.4 s | 0     | 172 KiB |
+| 2026-12-15 | About photo priority     | About      | Mobile  | 100  | 100  | 100 | 100 | 1.0 s | 0.023 | 177 KiB |
+| 2026-12-15 | About photo priority     | About      | Desktop | 100  | 100  | 100 | 100 | 0.3 s | 0     | 172 KiB |
 
 ## Known, accepted warnings
 
@@ -26,7 +28,8 @@ phone on slow 4G). One block of rows per milestone; older rows are kept.
   replacing the fallback font. Well under the 0.1 "good" limit; font preloading
   or matched fallback metrics can remove it later.
 
-## Open issues
+## Fixed
 
-- About: the portrait is the largest element but loads lazily (LCP 1.7 s on
-  mobile). Fix: load it eagerly on that page.
+- About: the portrait is the largest element on the page but was lazy-loaded.
+  Loading it with `priority` (eager, high fetch priority) cut mobile LCP from
+  1.7 s to 1.0 s and desktop from 0.4 s to 0.3 s (two runs each, same result).
