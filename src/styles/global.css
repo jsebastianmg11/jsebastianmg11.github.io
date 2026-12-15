@@ -26,6 +26,15 @@
   --font-display: "Archivo Variable", "Arial Narrow", Arial, sans-serif;
   --font-sans: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --breakpoint-md: 55rem; /* 880px: hero, title block and grids go multi-column here */
+
+  --animate-mv-x: mv-x 2.4s ease-in-out infinite alternate;
+  --animate-mv-rot: mv-rot 2.2s ease-in-out infinite alternate;
+  --animate-mv-pulse: mv-pulse 1.1s ease-in-out infinite alternate;
+
+  @keyframes mv-x { from { transform: translateX(-46px); } to { transform: translateX(54px); } }
+  @keyframes mv-rot { from { transform: rotate(-9deg); } to { transform: rotate(14deg); } }
+  @keyframes mv-pulse { from { opacity: 0.35; } to { opacity: 1; } }
 }
 
 /* Dark v3 is the default; light only when <html data-theme="light"> (set by the toggle). */
@@ -59,6 +68,46 @@
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+/* Section heading (h2): Archivo, expanded, ~28px. */
+@utility heading {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 1.75rem; /* 28px */
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+/* Buttons: outlined by default; btn-primary is the one yellow action per view. */
+@utility btn {
+  display: inline-block;
+  padding: 0.625rem 1rem; /* 10px 16px */
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem; /* 13px */
+  color: var(--ink);
+  text-decoration: none;
+  &:hover { border-color: var(--ink); }
+}
+
+@utility btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+  &:hover { border-color: var(--accent); filter: brightness(1.07); }
+}
+
+/* Stage: navy drawing grid, only where the machine is (arm view, figures, video, replay). */
+@utility stage {
+  background-color: var(--stage);
+  background-image:
+    linear-gradient(var(--stage-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--stage-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 body {

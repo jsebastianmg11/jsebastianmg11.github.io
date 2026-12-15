@@ -1,0 +1,25 @@
+---
+interface Props {
+  href: string;
+  sheet: string;
+  title: string;
+  text: string;
+  spec: string[];
+  status: string;
+}
+const { href, sheet, title, text, spec, status } = Astro.props;
+---
+<a href={href} class="group flex min-w-0 flex-col border border-line bg-panel text-ink no-underline transition-[border-color,translate] duration-150 hover:border-accent focus-visible:border-accent motion-safe:hover:-translate-y-0.75 motion-safe:focus-visible:-translate-y-0.75">
+  <div class="stage relative aspect-video overflow-hidden border-b border-line">
+    <svg viewBox="0 0 320 180" class="absolute inset-0 size-full" aria-hidden="true"><slot /></svg>
+    <span class="label absolute left-2.5 top-2">{sheet}</span>
+  </div>
+  <div class="flex flex-1 flex-col gap-2 p-4">
+    <h3 class="font-display font-bold [font-stretch:108%] text-[19px] leading-tight">{title}</h3>
+    <p class="text-[15px] text-muted">{text}</p>
+    <div class="mt-auto flex flex-wrap gap-x-3.5 gap-y-1.5 pt-2.5 font-mono text-xs text-draw">
+      {spec.map((s) => <span>{s}</span>)}
+    </div>
+    <span class="font-mono text-xs text-link">{status}</span>
+  </div>
+</a>

@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  image?: ImageMetadata;
+  alt?: string;
+  sizes?: string;
+  class?: string;
+}
+const { image, alt = "", sizes = "200px", class: className } = Astro.props;
+---
+<div class:list={[
+  "relative aspect-[4/5] max-w-full",
+  "before:absolute before:-left-0.5 before:-top-0.5 before:z-10 before:size-3.5 before:border-2 before:border-r-0 before:border-b-0 before:border-accent",
+  "after:absolute after:-right-0.5 after:-bottom-0.5 after:z-10 after:size-3.5 after:border-2 after:border-l-0 after:border-t-0 after:border-accent",
+  !image && "flex flex-col items-center justify-center gap-2 border border-dashed border-draw bg-panel p-3.5 text-center",
+  className,
+]}>
+  {image ? (
+    <Image src={image} alt={alt} widths={[200, 300, 400]} sizes={sizes} class="size-full border border-line object-cover" />
+  ) : (
+    <>
+      <svg viewBox="0 0 100 110" class="w-[46%] max-w-[110px]" aria-hidden="true">
+        <g fill="none" stroke="var(--draw)" stroke-width="2"><circle cx="50" cy="38" r="20" /><path d="M12 106c2-26 18-38 38-38s36 12 38 38" /></g>
+      </svg>
+      <span class="font-mono text-[11px] leading-normal text-muted">YOUR PHOTO<br />4 : 5</span>
+    </>
+  )}
+</div>

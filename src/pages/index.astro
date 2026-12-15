@@ -1,8 +1,139 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const role = "Robotics · AI · Controls";
+import ProjectCard from "../components/ProjectCard.astro";
+import PhotoSlot from "../components/PhotoSlot.astro";
+import portrait from "../assets/portrait.jpeg";
+
+const profiles = [
+  { href: "https://github.com/jsebastianmg11", label: "GitHub" },
+  { href: "https://www.linkedin.com/in/jean-sebastian-mejia-23753a230/", label: "LinkedIn" },
+];
+
+const proof = [
+  { label: "Measured", title: "Every project has a number.", text: "A success rate, a solve time or an accuracy, with how it was measured." },
+  { label: "Tested", title: "Every claim has a test.", text: "Unit tests, validation against a reference, and automatic checks on each change." },
+  { label: "Explained", title: "Every page says what failed.", text: "What went wrong, why, and what I would do next." },
+];
 ---
 <BaseLayout>
-  <h1>Jean Sebastian Mejia</h1>
-  <p>{role}</p>
+  <div class="grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] border-b border-line">
+    <section class="flex flex-col gap-5.5 px-5 pt-13 pb-9 border-b border-line md:border-b-0">
+      <span class="label">Robotics · AI · Industrial automation</span>
+      <h1 class="font-display font-extrabold [font-stretch:112%] text-[clamp(2.375rem,5.4vw,4.25rem)] leading-[1.02] tracking-[-0.015em] text-balance">
+        I build AI for machines that <em class="not-italic shadow-[inset_0_-0.16em_0_var(--accent)]">move.</em>
+      </h1>
+      <p class="max-w-[46ch]">
+        Mechatronics engineer and M.S. AI student at the University of South Florida.
+        I write the control code, the robot software and the models, and I measure whether they work.
+      </p>
+      <p class="flex items-center gap-2.5 text-[15px] text-muted">
+        <span class="size-2 shrink-0 rounded-full bg-ok" aria-hidden="true"></span>
+        Open to a summer 2027 internship. Graduating December 2027.
+      </p>
+      <div class="flex flex-wrap gap-2.5">
+        <a class="btn btn-primary" href="/work">See the work</a>
+        {profiles.map((p) => (
+          <a class="btn" href={p.href} target="_blank" rel="noopener">
+            {p.label}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        ))}
+      </div>
+    </section>
+    <div class="stage relative min-h-[430px] md:border-l border-line">
+      <svg class="absolute inset-0 size-full" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M270 300 L352 176 L372 190 L290 314 Z" />
+          <path d="M362 183 L470 214 L465 236 L357 205 Z" />
+          <path d="M468 225 L508 268 L494 280 L454 237 Z" />
+        </g>
+        <g fill="var(--panel2)" stroke="var(--draw)" stroke-width="1.5">
+          <ellipse cx="270" cy="372" rx="70" ry="16" />
+          <rect x="250" y="300" width="40" height="70" />
+          <circle cx="270" cy="300" r="14" />
+          <circle cx="362" cy="183" r="12" />
+          <circle cx="468" cy="225" r="10" />
+        </g>
+      </svg>
+      <span class="label absolute left-3.5 top-3">View A</span>
+    </div>
+  </div>
+  <section aria-label="What every project includes" class="grid md:grid-cols-3 gap-px bg-line border-t-2 border-accent">
+    {proof.map((p) => (
+      <div class="min-w-0 bg-panel px-5 py-5.5">
+        <span class="label">{p.label}</span>
+        <strong class="block mt-1.5 mb-1 font-display font-bold [font-stretch:110%] text-lg">{p.title}</strong>
+        <p class="text-[15px] text-muted">{p.text}</p>
+      </div>
+    ))}
+  </section>
+  <section class="px-5 py-12 border-t border-line">
+    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1.5">
+      <h2 class="heading">Selected work</h2>
+      <a href="/work" class="font-mono text-[13px] text-link">All six projects →</a>
+    </div>
+    <div class="grid gap-4.5 md:grid-cols-3">
+      <ProjectCard href="/work" sheet="Sheet 01"
+        title="Pick and place cell on a Siemens S7-1500"
+        text="A 3-axis gantry fills boxes from a conveyor and holds on to the part when someone hits the emergency stop."
+        spec={["SCL state machine", "target: 20 cycles, no intervention"]}
+        status="Open case study →">
+        <g fill="none" stroke="var(--draw)" stroke-width="1.4"><path d="M40 40h240M40 40v104M280 40v104" /><rect x="60" y="126" width="80" height="12" /><rect x="92" y="114" width="16" height="12" /><rect x="190" y="118" width="64" height="20" /><path d="M190 118v-8M254 118v-8" /></g>
+        <g class="motion-safe:group-hover:animate-mv-x motion-safe:group-focus-visible:animate-mv-x"><g fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1"><rect x="142" y="32" width="36" height="16" /></g><g fill="none" stroke="var(--draw)" stroke-width="1.4"><path d="M160 48v46" /><path d="M150 94h20v8h-20z" /><path d="M152 102v9M168 102v9" /></g></g>
+      </ProjectCard>
+      <ProjectCard href="/work" sheet="Sheet 02"
+        title="Robot arm kinematics library in C++"
+        text="Forward and inverse kinematics for a 6-axis arm, tested against MuJoCo, and running the arm at the top of this site."
+        spec={["C++20 · WebAssembly", "target: 1,000 poses validated"]}
+        status="Planned · January 2027">
+        <g fill="none" stroke="var(--draw)" stroke-width="1.4"><path d="M70 146h70" /><path d="M129 146a24 24 0 0 0-11-20" stroke-dasharray="3 3" /></g>
+        <g class="origin-[105px_146px] motion-safe:group-hover:animate-mv-rot motion-safe:group-focus-visible:animate-mv-rot"><path d="M105 146L150 78L236 96" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><g fill="var(--panel2)" stroke="var(--draw)" stroke-width="1.4"><circle cx="105" cy="146" r="8" /><circle cx="150" cy="78" r="7" /><circle cx="236" cy="96" r="5" /></g></g>
+        <g fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="10"><text x="136" y="140">q1</text></g>
+      </ProjectCard>
+      <ProjectCard href="/work" sheet="Sheet 03"
+        title="Vision-guided pick and place in ROS 2"
+        text="A depth camera finds and classifies objects, and a planned arm sorts them into bins."
+        spec={["ROS 2 · MoveIt 2 · YOLO", "target: 50 measured trials"]}
+        status="Planned · March 2027">
+        <g fill="none" stroke="var(--draw)" stroke-width="1.4"><rect x="146" y="24" width="28" height="16" /><path d="M152 40L84 140M168 40L236 140" stroke-dasharray="4 4" /><path d="M50 140h220" /><rect x="100" y="120" width="22" height="20" /><circle cx="160" cy="130" r="10" /><path d="M196 140l12-22 12 22z" /></g>
+        <g class="motion-safe:group-hover:animate-mv-pulse motion-safe:group-focus-visible:animate-mv-pulse"><rect x="144" y="114" width="32" height="32" fill="none" stroke="var(--accent)" stroke-width="1.6" /><text x="180" y="112" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="10">class 2 · 0.97</text></g>
+      </ProjectCard>
+    </div>
+  </section>
+  <section class="px-5 py-12 border-t border-line">
+    <div class="grid items-center gap-x-10 gap-y-7 md:grid-cols-[200px_minmax(0,1fr)]">
+      <PhotoSlot image={portrait} alt="Portrait of Sebastian Mejia" class="w-full max-w-[200px]" />
+      <div>
+        <span class="label">About</span>
+        <h2 class="heading mt-2 mb-3.5">From PLCs in Quindío to robot learning in Tampa.</h2>
+        <p class="mb-3.5 max-w-[60ch]">
+          I studied mechatronics, spent about four years shipping software and leading a small team,
+          and I am now finishing a master's in AI. I like the place where code meets a machine that can break.
+        </p>
+        <a class="btn" href="/about">More about me</a>
+      </div>
+    </div>
+  </section>
+  <section class="px-5 py-12 border-t border-line">
+    <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4.5">
+      <h2 class="heading max-w-[20ch]">Hiring interns for summer 2027? Let's talk.</h2>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <code class="font-mono text-[15px]" data-email>your.name@example.com</code>
+        <button class="btn btn-primary cursor-pointer" type="button" data-copy-email>Copy email</button>
+      </div>
+    </div>
+    <p class="mt-3 min-h-[1.5em] font-mono text-xs text-muted" role="status" data-copy-status></p>
+  </section>
 </BaseLayout>
+
+<script>
+  const email = document.querySelector("[data-email]")?.textContent ?? "";
+  const status = document.querySelector("[data-copy-status]");
+  document.querySelector("[data-copy-email]")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      if (status) status.textContent = "Copied to clipboard.";
+    } catch {
+      if (status) status.textContent = `Copy failed. The address is ${email}`;
+    }
+  });
+</script>
