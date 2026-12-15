@@ -155,26 +155,34 @@ export function mountArm(view: HTMLElement): void {
   tray.add(tf);
   scene.add(tray);
 
-  // Parts on the floor.
-  type Part = { g: Group; mesh: Mesh; state: "free" | "held" | "boxed" };
+  // Parts on the floor, in batches of 4: one box worth.
+  type Part = { g: Group; mesh: Mesh; state: "free" | "held" | "boxed"; dropAt?: number };
   const parts: Part[] = [];
   const pg = new BoxGeometry(0.2, 0.2, 0.2);
-  const spawn = () => {
-    for (let tries = 0; tries < 30; tries++) {
+  const BATCH = 4, GAP = 0.42, DROP_HEIGHT = 0.6, DROP_MS = 350, DROP_STAGGER = 80;
+  let lastSpots: Vector3[] = [];
+  const spawnBatch = (dropFrom: number | null) => {
+    // Random spots in a ring in front of the arm (1.0-1.8 m from the base, inside the reach),
+    // GAP apart, away from the box and, if possible, off the previous batch's spots.
+    const spots: Vector3[] = [];
+    const clear = (v: Vector3, list: Vector3[]) => list.every((s) => Math.hypot(s.x - v.x, s.z - v.z) >= GAP);
+    for (let tries = 0; spots.length < BATCH && tries < 500; tries++) {
       const r = 1.0 + Math.random() * 0.8, a = 1.25 + Math.random() * 2.3;
-      const x = r * Math.cos(a), z = -r * Math.sin(a);
-      if (parts.some((p) => p.state === "free" && Math.hypot(p.g.position.x - x, p.g.position.z - z) < 0.42)) continue;
+      const v = new Vector3(r * Math.cos(a), 0, -r * Math.sin(a));
+      if (Math.hypot(v.x - BOX.x, v.z - BOX.z) < 0.8 || !clear(v, spots)) continue;
+      if (tries < 300 && !clear(v, lastSpots)) continue; // relax only if the ring is crowded
+      spots.push(v);
+    }
+    lastSpots = spots;
+    spots.forEach((v, i) => {
       const g = solid(pg, partMat);
-      g.position.set(x, 0.1, z);
+      g.position.set(v.x, 0.1 + (dropFrom === null ? 0 : DROP_HEIGHT), v.z);
       g.rotation.y = Math.random() * 1.5;
       scene.add(g);
-      parts.push({ g, mesh: g.children[0] as Mesh, state: "free" });
-      return;
-    }
+      parts.push({ g, mesh: g.children[0] as Mesh, state: "free", dropAt: dropFrom === null ? undefined : dropFrom + i * DROP_STAGGER });
+    });
   };
-  spawn();
-  spawn();
-  spawn();
+  spawnBatch(null); // the first batch is already on the floor
   const slots = [[-0.15, -0.15], [0.15, -0.15], [-0.15, 0.15], [0.15, 0.15]] as const;
   let inBox: Part[] = [];
   let nParts = 0, nBoxes = 0;
@@ -249,7 +257,7 @@ export function mountArm(view: HTMLElement): void {
   const chipOn = ["bg-accent", "border-accent", "text-accent-ink"], chipOff = ["border-line", "text-muted"];
   const DOWN = -Math.PI / 2; // tool pointing straight down
   const SAFE_HEIGHT = 1.0, GRIP_HEIGHT = 0.245;
-  let st = 0, stT = 0, auto = false;
+  let st = 0, stT = 0, auto = false, refilling = false;
   let cur: Part | null = null, held: Part | null = null;
   const pick = new Vector3(), place = new Vector3();
 
@@ -260,10 +268,18 @@ export function mountArm(view: HTMLElement): void {
       c.classList.remove(...(i === n ? chipOff : chipOn));
       c.classList.add(...(i === n ? chipOn : chipOff));
     });
-    if (hint) hint.textContent = n && auto ? "AUTO CYCLE · MOVE YOUR POINTER TO TAKE OVER" : "";
+    showHint();
   };
+  function showHint() {
+    if (hint) hint.textContent = refilling ? "NEW BATCH" : st && auto ? "AUTO CYCLE · MOVE YOUR POINTER TO TAKE OVER" : "";
+  }
   const startPick = (p: Part | null, isAuto: boolean, now: number) => {
     if (st !== 0 || !p) return;
+    if (p.dropAt !== undefined) {
+      // Picked while still falling: land it now so the gripper grabs it at floor height.
+      p.g.position.y = 0.1;
+      p.dropAt = undefined;
+    }
     cur = p;
     auto = isAuto;
     pick.copy(p.g.position);
@@ -295,9 +311,10 @@ export function mountArm(view: HTMLElement): void {
         nParts++;
         if (countParts) countParts.textContent = String(nParts);
         if (inBox.length === 4) {
-          // Box full: clear it after a short pause and count it.
+          // Box full: pause, clear it, count it, then drop in a new batch.
           const full = inBox;
           inBox = [];
+          refilling = true;
           setTimeout(() => {
             for (const p of full) {
               scene.remove(p.g);
@@ -305,9 +322,13 @@ export function mountArm(view: HTMLElement): void {
             }
             nBoxes++;
             if (countBoxes) countBoxes.textContent = String(nBoxes);
+            spawnBatch(performance.now());
+            setTimeout(() => {
+              refilling = false;
+              showHint();
+            }, DROP_MS + (BATCH - 1) * DROP_STAGGER);
           }, 900);
         }
-        spawn();
         setState(8, now);
       }
     }
@@ -345,6 +366,7 @@ export function mountArm(view: HTMLElement): void {
     }
   });
   host.querySelector("[data-arm-pick]")?.addEventListener("click", () => {
+    if (refilling) return;
     tipNow();
     startPick(nearest(), false, performance.now());
   });
@@ -382,8 +404,12 @@ export function mountArm(view: HTMLElement): void {
       phi = null;
       speed = 7;
       if (now - lastMove < 2500) goal.copy(pointer);
-      else if (!reduced && now - lastEnd > 900 && now > 1800) startPick(nearest(), true, now);
-      else goal.set(1.45, 1.55, 0.75);
+      else {
+        // Auto cycle: take the nearest free part; wait at rest while a new batch arrives.
+        const next = !reduced && !refilling && now - lastEnd > 900 && now > 1800 ? nearest() : null;
+        if (next) startPick(next, true, now);
+        else goal.set(1.45, 1.55, 0.75);
+      }
     }
     if (st !== 0) sequence(now, a3);
     // Move the commanded point toward the goal: smooth while following, at a fixed speed in the sequence.
@@ -406,6 +432,13 @@ export function mountArm(view: HTMLElement): void {
     jaw += (jawGoal - jaw) * Math.min(1, dt * 14);
     jawA.position.y = jaw;
     jawB.position.y = -jaw;
+    // New parts fall into place (ease-in, like gravity).
+    for (const p of parts) {
+      if (p.dropAt === undefined || p.state !== "free") continue;
+      const t = Math.min(1, Math.max(0, (now - p.dropAt) / DROP_MS));
+      p.g.position.y = 0.1 + DROP_HEIGHT * (1 - t * t);
+      if (t === 1) p.dropAt = undefined;
+    }
     tipNow();
     if (held) {
       held.g.position.set(tip.x, tip.y - 0.14, tip.z);
