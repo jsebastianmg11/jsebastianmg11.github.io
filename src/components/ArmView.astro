@@ -71,3 +71,19 @@ const joints = [
     </details>
   </div>
 </div>
+
+<script>
+  // Load the 3D arm only when the stage is on screen, and never with reduced motion:
+  // the static drawing stays for those visitors (and if WebGL is missing).
+  const view = document.querySelector<HTMLElement>("[data-arm-view]");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (view && !reduced) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        import("../scripts/arm").then((m) => m.mountArm(view));
+      }
+    });
+    io.observe(view);
+  }
+</script>
