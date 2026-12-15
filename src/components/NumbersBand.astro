@@ -1,0 +1,18 @@
+---
+interface Props {
+  items: { value: string; text: string; note?: string }[];
+  class?: string;
+}
+const { items, class: className } = Astro.props;
+---
+<div class:list={["grid gap-px bg-line border border-line border-t-2 border-t-accent md:grid-cols-3", className]}>
+  {items.map((n) => (
+    <div class="min-w-0 bg-panel px-4.5 py-4">
+      <b class="block font-mono text-[2.5rem] font-medium leading-[1.1] tabular-nums">{n.value}</b>
+      <span class="text-sm text-muted">
+        {n.text}
+        {n.note && <span class="ml-1 whitespace-nowrap rounded-full border border-line px-2 py-0.5 font-mono text-[11px]">{n.note}</span>}
+      </span>
+    </div>
+  ))}
+</div>

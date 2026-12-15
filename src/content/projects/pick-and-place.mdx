@@ -1,0 +1,66 @@
+---
+sheet: "01"
+title: "A pick and place cell that fails safely."
+label: "Sheet 01 · Controls · Siemens S7-1500"
+intro: "A 3-axis gantry takes parts from a conveyor and fills a box. The interesting part is what it does when things go wrong."
+numbers:
+  - value: "20"
+    text: "cycles in a row with no intervention"
+    note: "target"
+  - value: "9"
+    text: "states tested against the emergency stop"
+    note: "target"
+  - value: "–"
+    text: "seconds to detect a jam"
+    note: "to measure"
+---
+
+import Flow from "../../components/Flow.astro";
+import VideoSlot from "../../components/VideoSlot.astro";
+
+## The problem
+
+Moving a part from A to B is the easy 80 percent. A real cell also has to stop without dropping the part,
+recover without crashing into the box, and say clearly what went wrong when a part jams.
+
+I designed the sequence on paper first, then wrote it in SCL as a state machine on a simulated S7-1500,
+with Factory I/O as the machine.
+
+## Replay a recorded cycle
+
+<VideoSlot text="Interactive replay goes here: the recorded PLC trace (101 s, ~20 ms samples) with a scrubber and a jump to the emergency stop." />
+
+## How it works
+
+<Flow
+  label="State machine"
+  states={["IDLE", "WAIT", "ABOVE PICK", "DOWN", "GRAB", "UP", "ABOVE PLACE", "DOWN", "RELEASE", "UP"]}
+  highlight={["GRAB", "RELEASE"]}
+  loop="next slot"
+  exceptions={[
+    { trigger: "any state", state: "E-STOP", result: "axes freeze, gripper holds" },
+    { trigger: "step timeout", state: "FAULT", result: "stores the step number" },
+  ]}
+/>
+
+- **One state, one action, one exit condition.** Each motion state writes a set point and waits until the position is within tolerance.
+- **The emergency stop keeps the gripper closed.** Opening it would drop the part on whatever is below.
+- **Reset raises Z before moving X or Y,** so recovery can never drag the gripper through the box.
+- **Positions live in a recipe data block,** so a new box layout needs no code change.
+
+## Results
+
+| Test | Expected | Result |
+|---|---|---|
+| 20 parts in automatic | All placed, in recipe order | to run |
+| Emergency stop in each of the 9 states | Axes freeze, part is not dropped | to run |
+| Reset after an emergency stop | Z rises first, then home | to run |
+| Part removed during the grab | Fault with the step number | to run |
+| Stop pressed mid-cycle | Current part is placed, then idle | to run |
+
+## What failed, and what is next
+
+This section is written last, from your own notes: the real mistakes, the timer that fired in the wrong state,
+the thing you would do differently.
+
+On a real machine, the emergency stop is a hardwired safety function and the PLC program only reacts to it.

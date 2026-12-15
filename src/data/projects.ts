@@ -19,7 +19,7 @@ export interface Project {
 
 export const projects: Project[] = [
   { sheet: "01", title: "Factory cell controls", summary: "A gantry that fills boxes and fails safely.",
-    stack: "Siemens S7-1500, SCL, Factory I/O", fields: ["controls"], status: "In progress · Dec 2026", current: true },
+    stack: "Siemens S7-1500, SCL, Factory I/O", fields: ["controls"], status: "In progress · Dec 2026", current: true, href: "/work/pick-and-place" },
   { sheet: "02", title: "Arm kinematics library", summary: "The math of a robot arm, written and tested from zero.",
     stack: "C++20, Eigen, WebAssembly", fields: ["robotics"], status: "Planned · Jan 2027" },
   { sheet: "03", title: "Vision-guided pick and place", summary: "A camera finds the objects; a planned arm sorts them.",

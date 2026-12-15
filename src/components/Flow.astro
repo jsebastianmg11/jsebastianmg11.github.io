@@ -1,0 +1,31 @@
+---
+interface Props {
+  label: string;
+  states: string[];
+  highlight?: string[];
+  loop?: string;
+  exceptions?: { trigger: string; state: string; result: string }[];
+}
+const { label, states, highlight = [], loop, exceptions = [] } = Astro.props;
+const box = "rounded-[2px] border px-2.5 py-1.5";
+---
+<figure class="flex flex-col gap-3 font-mono text-xs">
+  <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-2" aria-label={label}>
+    {states.map((s, i) => (
+      <li class="flex items-center gap-1.5">
+        {i > 0 && <span class="text-muted" aria-hidden="true">→</span>}
+        <span class:list={[box, "bg-panel", highlight.includes(s) ? "border-accent" : "border-line"]}>{s}</span>
+      </li>
+    ))}
+    {loop && <li class="text-muted">→ {loop}</li>}
+  </ol>
+  {exceptions.length > 0 && (
+    <ul class="flex flex-wrap items-center gap-x-3 gap-y-2 text-muted" aria-label="Exceptions">
+      {exceptions.map((e) => (
+        <li class="flex items-center gap-1.5">
+          {e.trigger} → <span class:list={[box, "border-stop text-stop"]}>{e.state}</span> {e.result}
+        </li>
+      ))}
+    </ul>
+  )}
+</figure>

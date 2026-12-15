@@ -1,0 +1,13 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+}
+const { text, class: className } = Astro.props;
+---
+<div class:list={["stage relative flex aspect-video max-w-full flex-col items-center justify-center gap-3 border border-dashed border-draw p-4 text-center", className]}>
+  <span class="flex size-15.5 items-center justify-center rounded-full bg-accent" aria-hidden="true">
+    <svg viewBox="0 0 24 24" class="ml-1 size-6"><path d="M6 4l14 8-14 8z" fill="var(--accent-ink)" /></svg>
+  </span>
+  <span class="max-w-[44ch] font-mono text-xs text-muted">{text}</span>
+</div>
