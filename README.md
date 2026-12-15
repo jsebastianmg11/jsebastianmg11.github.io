@@ -14,5 +14,5 @@ with GitHub Actions on every push to `main`.
 
 ## Performance
 
-Lighthouse 100 / 100 / 100 / 100 on mobile and desktop (2026-12-15).
+Lighthouse 100 / 100 / 100 / 100 on all pages, mobile and desktop (2026-12-15).
 History of every measurement: [docs/lighthouse.md](docs/lighthouse.md)
