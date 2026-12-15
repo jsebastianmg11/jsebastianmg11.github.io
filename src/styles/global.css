@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Tailwind color utilities (bg-panel, text-muted, border-line...) read the theme variables. */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-draw: var(--draw);
+  --color-link: var(--link);
+  --color-stage: var(--stage);
+  --color-stage-line: var(--stage-line);
+  --color-stage-grid: var(--stage-grid);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--ok);
+  --color-stop: var(--stop);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+}
+
+/* Dark v3 is the default; light only when <html data-theme="light"> (set by the toggle). */
+:root {
+  color-scheme: dark;
+  --bg: #06080C; --panel: #12151B; --panel2: #191D24; --line: #262B33;
+  --ink: #F5F6F8; --muted: #9AA1AC;
+  --draw: #7FB2FF; --link: #FFC21A;
+  --stage: #0C1A30; --stage-line: #1C3052; --stage-grid: rgba(127, 178, 255, 0.07);
+  --accent: #FFC21A; --accent-ink: #06080C;
+  --ok: #39D98A; --stop: #FF5A5F;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #EDF1F6; --panel: #F7F9FC; --panel2: #FFFFFF; --line: #C2CDDB;
+  --ink: #0C1829; --muted: #51627A;
+  --draw: #1D56AD; --link: #1D56AD;
+  --stage: #F7F9FC; --stage-line: #C2CDDB; --stage-grid: rgba(31, 78, 150, 0.08);
+  --accent: #FFC21A; --accent-ink: #0C1829;
+  --ok: #0E8F56; --stop: #C9343A;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
