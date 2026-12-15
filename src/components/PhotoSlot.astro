@@ -10,7 +10,7 @@ interface Props {
 const { image, alt = "", sizes = "200px", class: className } = Astro.props;
 ---
 <div class:list={[
-  "relative aspect-[4/5] max-w-full",
+  "relative aspect-[4/5]",
   "before:absolute before:-left-0.5 before:-top-0.5 before:z-10 before:size-3.5 before:border-2 before:border-r-0 before:border-b-0 before:border-accent",
   "after:absolute after:-right-0.5 after:-bottom-0.5 after:z-10 after:size-3.5 after:border-2 after:border-l-0 after:border-t-0 after:border-accent",
   !image && "flex flex-col items-center justify-center gap-2 border border-dashed border-draw bg-panel p-3.5 text-center",
