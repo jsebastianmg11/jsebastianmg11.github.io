@@ -30,6 +30,11 @@ const links = [
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <title>{title}</title>
+    <script is:inline>
+      try {
+        if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
   </head>
   <body>
     <div class="sheet">
@@ -40,6 +45,10 @@ const links = [
             <a href={l.href} aria-current={path === l.href ? "page" : undefined}>{l.label}</a>
           ))}
         </nav>
+        <button type="button" data-theme-toggle aria-pressed="false"
+          class="font-mono text-xs uppercase tracking-wider text-muted border border-line rounded-[3px] px-2 py-1">
+          Light
+        </button>
       </header>
       <main><slot /></main>
       <footer class="block">
@@ -48,5 +57,18 @@ const links = [
         <span>Rev · 1</span>
       </footer>
     </div>
+    <script>
+      const root = document.documentElement;
+      const button = document.querySelector("[data-theme-toggle]");
+      const sync = () => button?.setAttribute("aria-pressed", String(root.dataset.theme === "light"));
+      sync();
+      button?.addEventListener("click", () => {
+        const light = root.dataset.theme !== "light";
+        if (light) root.dataset.theme = "light";
+        else delete root.dataset.theme;
+        try { localStorage.setItem("theme", light ? "light" : "dark"); } catch {}
+        sync();
+      });
+    </script>
   </body>
 </html>
