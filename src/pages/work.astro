@@ -1,5 +1,58 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
----
+import PageHead from "../components/PageHead.astro";
+import { projects, fieldLabels } from "../data/projects";
 
-<BaseLayout title="Work · Sebastian Mejia"><h1>Work</h1></BaseLayout>
+const cols = "grid grid-cols-[40px_minmax(0,1fr)] md:grid-cols-[52px_minmax(0,3fr)_minmax(0,2fr)_minmax(0,1.1fr)_minmax(0,1.3fr)] items-baseline gap-x-4 gap-y-1";
+const meta = "col-start-2 md:col-start-auto font-mono text-[13px] text-muted";
+---
+<BaseLayout title="Work · Sebastian Mejia">
+  <PageHead
+    label="Drawing index"
+    title="Six projects, from the PLC to the policy."
+    intro="Each one is public, measured and documented: a video, the code, the results and what failed. I build one at a time."
+  >
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by field">
+      <button class="btn btn-sm cursor-pointer aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg" type="button" data-filter="all" aria-pressed="true">All</button>
+      {Object.entries(fieldLabels).map(([key, label]) => (
+        <button class="btn btn-sm cursor-pointer aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg" type="button" data-filter={key} aria-pressed="false">{label}</button>
+      ))}
+    </div>
+  </PageHead>
+  <section class="px-5 py-12 border-t border-line">
+    <div class="border-t border-line">
+      <div class:list={[cols, "hidden md:grid py-2 border-b border-line"]} aria-hidden="true">
+        <span class="label">Sheet</span><span class="label">Project</span><span class="label">Built with</span><span class="label">Field</span><span class="label">Status</span>
+      </div>
+      {projects.map((p) => {
+        const Row = p.href ? "a" : "div";
+        return (
+          <Row href={p.href} data-fields={p.fields.join(" ")} class:list={[cols, "group py-4 border-b border-line text-ink no-underline"]}>
+            <span class="font-mono text-[13px] text-muted">{p.sheet}</span>
+            <span class="text-lg font-semibold group-[a]:group-hover:text-link">
+              {p.title}
+              <small class="block text-[15px] font-normal text-muted">{p.summary}{p.href && " Open the case study →"}</small>
+            </span>
+            <span class={meta}>{p.stack}</span>
+            <span class={meta}>{p.fields.map((f) => fieldLabels[f]).join(" · ")}</span>
+            <span class:list={[meta, p.current && "text-ink before:mr-2 before:inline-block before:size-2 before:rounded-full before:bg-accent"]}>{p.status}</span>
+          </Row>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const rows = document.querySelectorAll<HTMLElement>("[data-fields]");
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      rows.forEach((row) => {
+        row.hidden = filter !== "all" && !row.dataset.fields?.split(" ").includes(filter ?? "");
+      });
+    });
+  });
+</script>

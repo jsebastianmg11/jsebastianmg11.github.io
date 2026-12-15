@@ -101,6 +101,11 @@
   &:hover { border-color: var(--accent); filter: brightness(1.07); }
 }
 
+@utility btn-sm {
+  padding: 0.375rem 0.75rem; /* 6px 12px */
+  font-size: 0.75rem; /* 12px */
+}
+
 /* Stage: navy drawing grid, only where the machine is (arm view, figures, video, replay). */
 @utility stage {
   background-color: var(--stage);
