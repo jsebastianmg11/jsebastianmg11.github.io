@@ -22,6 +22,12 @@
   --color-current: currentColor;
 }
 
+@theme {
+  --font-display: "Archivo Variable", "Arial Narrow", Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
 /* Dark v3 is the default; light only when <html data-theme="light"> (set by the toggle). */
 :root {
   color-scheme: dark;
@@ -46,4 +52,6 @@
 body {
   background: var(--bg);
   color: var(--ink);
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.6;
 }
