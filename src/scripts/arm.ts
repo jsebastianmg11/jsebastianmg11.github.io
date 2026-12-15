@@ -241,7 +241,7 @@ export function mountArm(view: HTMLElement): void {
   const nearest = () => {
     let best: Part | null = null, d = 1e9;
     for (const p of parts) {
-      if (p.state !== "free") continue;
+      if (p.state !== "free" || p.dropAt !== undefined) continue; // only parts that have landed
       const dd = p.g.position.distanceTo(tip);
       if (dd < d) { d = dd; best = p; }
     }
@@ -260,6 +260,10 @@ export function mountArm(view: HTMLElement): void {
   let st = 0, stT = 0, auto = false, refilling = false;
   let cur: Part | null = null, held: Part | null = null;
   const pick = new Vector3(), place = new Vector3();
+  // Current sequence move: from -> to over segDur ms, with a smoothstep speed profile.
+  const V_MAX = 3.5; // peak tool speed, m/s
+  const segFrom = new Vector3(), segTo = new Vector3(Infinity, Infinity, Infinity);
+  let segStart = 0, segDur = 250;
 
   const setState = (n: number, now: number) => {
     st = n;
@@ -274,7 +278,9 @@ export function mountArm(view: HTMLElement): void {
     if (hint) hint.textContent = refilling ? "NEW BATCH" : st && auto ? "AUTO CYCLE · MOVE YOUR POINTER TO TAKE OVER" : "";
   }
   const startPick = (p: Part | null, isAuto: boolean, now: number) => {
-    if (st !== 0 || !p) return;
+    if (st === 0 && p) beginPick(p, isAuto, now);
+  };
+  const beginPick = (p: Part, isAuto: boolean, now: number) => {
     if (p.dropAt !== undefined) {
       // Picked while still falling: land it now so the gripper grabs it at floor height.
       p.g.position.y = 0.1;
@@ -332,7 +338,18 @@ export function mountArm(view: HTMLElement): void {
         setState(8, now);
       }
     }
-    else if (st === 8) { goal.set(place.x, SAFE_HEIGHT, place.z); if (settled) { lastEnd = now; setState(0, now); } }
+    else if (st === 8) {
+      goal.set(place.x, SAFE_HEIGHT, place.z);
+      if (settled) {
+        lastEnd = now;
+        if (!auto) setState(0, now); // the visitor is in control: back to FOLLOW (pause and rest pose)
+        else {
+          // Auto: go straight to the next part, or hold above the box until a new part lands.
+          const next = nearest();
+          if (next) beginPick(next, true, now);
+        }
+      }
+    }
   };
 
   view.addEventListener("pointermove", (ev) => {
@@ -347,8 +364,8 @@ export function mountArm(view: HTMLElement): void {
       clampTarget(pointer);
       lastMove = performance.now();
     }
-    // Moving the pointer takes over from the auto cycle before it grabs anything.
-    if (auto && (st === 1 || st === 2)) {
+    // Moving the pointer takes over from the auto cycle before it grabs or after it releases.
+    if (auto && (st === 1 || st === 2 || st === 8)) {
       auto = false;
       jawGoal = 0.16;
       setState(0, performance.now());
@@ -398,25 +415,32 @@ export function mountArm(view: HTMLElement): void {
     if (!visible) return;
 
     const a3 = tipNow();
-    let speed = 2.6, phi: number | null = DOWN;
+    let phi: number | null = DOWN;
     if (st === 0) {
       // Follow: the pointer if it moved in the last 2.5 s, else start an auto cycle, else rest.
       phi = null;
-      speed = 7;
       if (now - lastMove < 2500) goal.copy(pointer);
       else {
         // Auto cycle: take the nearest free part; wait at rest while a new batch arrives.
-        const next = !reduced && !refilling && now - lastEnd > 900 && now > 1800 ? nearest() : null;
+        const next = !reduced && now - lastEnd > 900 && now > 1800 ? nearest() : null;
         if (next) startPick(next, true, now);
         else goal.set(1.45, 1.55, 0.75);
       }
     }
     if (st !== 0) sequence(now, a3);
-    // Move the commanded point toward the goal: smooth while following, at a fixed speed in the sequence.
-    const d = goal.clone().sub(cmd), n = d.length(), maxStep = speed * dt;
-    if (st === 0) cmd.addScaledVector(d, Math.min(1, dt * 9));
-    else if (n > maxStep) cmd.addScaledVector(d, maxStep / n);
-    else cmd.copy(goal);
+    // Move the commanded point toward the goal: smooth chase while following; in the sequence,
+    // each move accelerates and decelerates (smoothstep: peak speed is 1.5x the average).
+    if (st === 0) cmd.addScaledVector(goal.clone().sub(cmd), Math.min(1, dt * 9));
+    else {
+      if (!goal.equals(segTo)) {
+        segFrom.copy(cmd);
+        segTo.copy(goal);
+        segStart = now;
+        segDur = Math.max(250, ((1.5 * segFrom.distanceTo(segTo)) / V_MAX) * 1000);
+      }
+      const t = Math.min(1, (now - segStart) / segDur);
+      cmd.lerpVectors(segFrom, segTo, t * t * (3 - 2 * t));
+    }
     const rr = Math.hypot(cmd.x, cmd.z);
     if (rr > 0.25) q[0] += wrapAngle(Math.atan2(-cmd.z, cmd.x) - q[0]) * Math.min(1, dt * 9);
 

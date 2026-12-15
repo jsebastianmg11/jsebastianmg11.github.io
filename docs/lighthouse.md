@@ -19,6 +19,8 @@ phone on slow 4G). One block of rows per milestone; older rows are kept.
 | 2026-12-15 | About photo priority     | About      | Desktop | 100  | 100  | 100 | 100 | 0.3 s | 0     | 172 KiB |
 | 2026-12-15 | Interactive arm (C5)     | Home       | Mobile  | 96   | 100  | 100 | 100 | 1.0 s | 0     | 331 KiB |
 | 2026-12-15 | Interactive arm (C5)     | Home       | Desktop | 100  | 100  | 100 | 100 | 0.4 s | 0.003 | 323 KiB |
+| 2026-12-15 | Arm: load on input/idle  | Home       | Mobile  | 98   | 100  | 100 | 100 | 1.1 s | 0.086 | 332 KiB |
+| 2026-12-15 | Arm: load on input/idle  | Home       | Desktop | 100  | 100  | 100 | 100 | 0.3 s | 0.003 | 323 KiB |
 
 ## Known, accepted warnings
 
@@ -26,6 +28,14 @@ phone on slow 4G). One block of rows per milestone; older rows are kept.
   Built CSS and font files have unique names per build, so this only costs
   repeat visitors a re-check, not a re-download of changed files.
 - One render-blocking stylesheet: small; Astro can inline it if it ever matters.
+- Home on mobile scores 98-99 instead of 100 (desktop stays 100). The 3D arm
+  must start on its own, so three.js (about 134 KiB compressed) loads 3 s after
+  the page has loaded, or at the first interaction. On Lighthouse's simulated
+  slow phone, running it and building the scene takes about 1.8 s of CPU, which
+  adds 110-140 ms of Total Blocking Time. First paint is not affected (LCP
+  1.0-1.1 s), and the static drawing shows until the arm is ready. Loading only
+  on interaction would give 100, but visitors who just look would never see the
+  arm move. Accepted trade-off.
 - Small layout shift (CLS about 0.02) on most pages, most likely the web fonts
   replacing the fallback font. Well under the 0.1 "good" limit; font preloading
   or matched fallback metrics can remove it later.
