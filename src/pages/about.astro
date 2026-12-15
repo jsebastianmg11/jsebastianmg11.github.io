@@ -32,7 +32,7 @@ const resumes: { label: string; file?: string }[] = [
   { label: "Controls and automation" },
 ];
 ---
-<BaseLayout title="About · Sebastian Mejia">
+<BaseLayout title="About · Sebastian Mejia" drawing="About" sheet="Notes">
   <PageHead label="About" title="I like the place where code meets a machine that can break." />
   <section class="px-5 py-12 border-t border-line">
     <div class="grid items-start gap-x-12 gap-y-8 md:grid-cols-[300px_minmax(0,1fr)]">
@@ -89,7 +89,7 @@ const resumes: { label: string; file?: string }[] = [
       ))}
     </div>
   </section>
-  <section class="px-5 py-12 border-t border-line">
+  <section id="resume" class="scroll-mt-4 px-5 py-12 border-t border-line">
     <SectionHead title="Resume" note="One page per kind of role" />
     <div class="flex flex-wrap gap-2.5">
       {resumes.map((r, i) =>

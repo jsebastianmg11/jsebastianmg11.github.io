@@ -4,6 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHead from "../../components/PageHead.astro";
 import VideoSlot from "../../components/VideoSlot.astro";
 import NumbersBand from "../../components/NumbersBand.astro";
+import { projects, sheetCount } from "../../data/projects";
 
 export async function getStaticPaths() {
   const entries = await getCollection("projects");
@@ -15,8 +16,20 @@ interface Props {
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+
+const actions = [
+  { label: "Code on GitHub", href: entry.data.links?.code, primary: true },
+  { label: "Full video", href: entry.data.links?.video },
+  { label: "Documentation", href: entry.data.links?.docs },
+];
+const next = projects[projects.findIndex((p) => p.sheet === entry.data.sheet) + 1];
 ---
-<BaseLayout title={`${entry.data.title} · Sebastian Mejia`} description={entry.data.intro}>
+<BaseLayout
+  title={`${entry.data.title} · Sebastian Mejia`}
+  description={entry.data.intro}
+  drawing={entry.data.drawing}
+  sheet={`${entry.data.sheet} of ${sheetCount}`}
+>
   <PageHead label={entry.data.label} title={entry.data.title} intro={entry.data.intro}>
     <a slot="top" href="/work" class="font-mono text-[13px] text-link">← All projects</a>
   </PageHead>
@@ -26,13 +39,18 @@ const { Content } = await render(entry);
   </section>
   <div class="prose px-5 py-12 border-t border-line">
     <Content />
+    <div class="flex flex-wrap gap-2.5 pt-2">
+      {actions.map((a) =>
+        a.href ? (
+          <a class:list={["btn", a.primary && "btn-primary"]} href={a.href}>{a.label}</a>
+        ) : (
+          <span class="btn cursor-not-allowed border-dashed text-muted" aria-disabled="true">{a.label} · soon</span>
+        )
+      )}
+    </div>
   </div>
   <section class="flex flex-wrap items-center justify-between gap-3 px-5 py-12 border-t border-line">
-    <div class="flex flex-wrap gap-2.5">
-      {entry.data.links?.code && <a class="btn btn-primary" href={entry.data.links.code}>Code on GitHub</a>}
-      {entry.data.links?.video && <a class="btn" href={entry.data.links.video}>Full video</a>}
-      {entry.data.links?.docs && <a class="btn" href={entry.data.links.docs}>Documentation</a>}
-    </div>
     <a class="btn" href="/work">← All projects</a>
+    {next && <a class="btn" href={next.href ?? "/work"}>Next: {next.title} →</a>}
   </section>
 </BaseLayout>

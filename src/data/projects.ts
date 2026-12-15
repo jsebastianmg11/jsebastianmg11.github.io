@@ -31,3 +31,5 @@ export const projects: Project[] = [
   { sheet: "06", title: "EMG-controlled prosthetic hand", summary: "Muscle signals in, hand gestures out.",
     stack: "PyTorch, MuJoCo, Ninapro data", fields: ["ai", "robotics"], status: "Planned · Aug 2027" },
 ];
+
+export const sheetCount = String(projects.length).padStart(2, "0");

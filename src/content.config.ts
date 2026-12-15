@@ -7,6 +7,7 @@ const projects = defineCollection({
   schema: z.object({
     sheet: z.string(),
     title: z.string(),
+    drawing: z.string(),
     label: z.string(),
     intro: z.string(),
     numbers: z

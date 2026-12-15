@@ -10,11 +10,16 @@ import "@fontsource/ibm-plex-mono/500.css";
 interface Props {
   title?: string;
   description?: string;
+  drawing?: string;
+  sheet?: string;
 }
 const {
   title = "Sebastian Mejia · Robotics, AI and Controls",
   description = "Robotics software, controls and AI. Every project measured, tested and explained.",
+  drawing = "Home",
+  sheet = "—",
 } = Astro.props;
+const date = new Date().toISOString().slice(0, 7);
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
   { href: "/", label: "Home" },
@@ -22,8 +27,10 @@ const links = [
   { href: "/about", label: "About" },
 ];
 const titleBlock = [
-  { label: "Title", value: title },
-  { label: "Drawn", value: "S. Mejia" },
+  { label: "Title", value: drawing },
+  { label: "Drawn", value: "J. Sebastian Mejia" },
+  { label: "Date", value: date },
+  { label: "Sheet", value: sheet },
   { label: "Rev", value: "1" },
 ];
 ---
@@ -77,9 +84,9 @@ const titleBlock = [
         </div>
       </header>
       <main><slot /></main>
-      <footer aria-label="Title block" class="grid grid-cols-2 sm:grid-cols-[2fr_1fr_1fr] gap-px bg-line border-t border-line">
+      <footer aria-label="Title block" class="grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-px bg-line border-t border-line">
         {titleBlock.map((c) => (
-          <div class="min-w-0 bg-bg px-3.5 py-2.5 first:col-span-2 sm:first:col-span-1">
+          <div class="min-w-0 bg-bg px-3.5 py-2.5 first:col-span-2 md:first:col-span-1">
             <span class="label block">{c.label}</span>
             <span class="font-mono text-[13px]">{c.value}</span>
           </div>
