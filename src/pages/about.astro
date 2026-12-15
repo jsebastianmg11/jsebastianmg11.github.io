@@ -1,5 +1,108 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
----
+import PageHead from "../components/PageHead.astro";
+import PhotoSlot from "../components/PhotoSlot.astro";
+import SectionHead from "../components/SectionHead.astro";
+import portrait from "../assets/portrait.jpeg";
 
-<BaseLayout title="About · Sebastian Mejia"><h1>About</h1></BaseLayout>
+const facts = [
+  { term: "Based in", detail: "Tampa, Florida" },
+  { term: "Degree", detail: "M.S. Artificial Intelligence, USF, December 2027" },
+  { term: "Languages", detail: "English, Spanish" },
+];
+
+const revisions = [
+  { rev: "E", dates: "2026 – 2027", title: "M.S. in Artificial Intelligence", detail: "University of South Florida" },
+  { rev: "D", dates: "2024 – 2025", title: "Software Engineer and Technical Lead", detail: "Infinity Training Institute. Led three developers; Django platform in production; computer-vision proctoring system." },
+  { rev: "C", dates: "2022 – 2023", title: "Undergraduate Researcher", detail: "EAM. Upper-limb EMG signals for rehabilitation devices." },
+  { rev: "B", dates: "2019 – 2025", title: "B.Eng. Mechatronics and A.S. Industrial Automation", detail: "Institución Universitaria EAM" },
+  { rev: "A", dates: "2019 – 2021", title: "Web Developer", detail: "Aula Matriz. CRM modules in PHP and JavaScript." },
+];
+const cell = "px-3 py-2.5 text-left";
+
+const skills = [
+  { group: "Robotics software", tools: "C++ · Python · ROS 2 · MoveIt 2 · MuJoCo · kinematics · control" },
+  { group: "AI and vision", tools: "PyTorch · OpenCV · object detection · imitation learning · ONNX" },
+  { group: "Controls and automation", tools: "Siemens S7-1500 · SCL · Ladder · OPC UA · PID · Factory I/O" },
+];
+
+const resumes: { label: string; file?: string }[] = [
+  { label: "Robotics software" },
+  { label: "AI and ML" },
+  { label: "Controls and automation" },
+];
+---
+<BaseLayout title="About · Sebastian Mejia">
+  <PageHead label="About" title="I like the place where code meets a machine that can break." />
+  <section class="px-5 py-12 border-t border-line">
+    <div class="grid items-start gap-x-12 gap-y-8 md:grid-cols-[300px_minmax(0,1fr)]">
+      <div>
+        <PhotoSlot image={portrait} alt="Portrait of Sebastian Mejia" sizes="(min-width: 880px) 300px, 220px" class="w-full max-w-[220px] md:max-w-[300px]" />
+        <dl class="mt-4.5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-[15px]">
+          {facts.map((f) => (
+            <>
+              <dt class="label pt-0.75">{f.term}</dt>
+              <dd>{f.detail}</dd>
+            </>
+          ))}
+        </dl>
+      </div>
+      <div class="prose">
+        <p>I grew up in Quindío, Colombia, taking machines apart. I studied mechatronics, programmed PLCs, built a welding robot with two friends, and spent a year and a half measuring muscle signals for prosthetics research.</p>
+        <p>Then I spent about four years building software, the last two as technical lead of a three-person team. We built and deployed an education platform, and I designed a computer-vision system for proctoring exams.</p>
+        <p>Now I am finishing a master's in AI at the University of South Florida and putting both halves together: controllers, robot software and learned models that run on real machines.</p>
+        <p>I am looking for a summer 2027 internship in robotics software, AI or controls.</p>
+      </div>
+    </div>
+  </section>
+  <section class="px-5 py-12 border-t border-line">
+    <SectionHead title="Revision history" note="Experience and education" />
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-[15px]">
+        <thead>
+          <tr class="border-b border-line">
+            <th class:list={[cell, "label font-normal"]}>Rev</th>
+            <th class:list={[cell, "label font-normal"]}>Dates</th>
+            <th class:list={[cell, "label font-normal"]}>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {revisions.map((r) => (
+            <tr class="border-b border-line align-top">
+              <td class:list={[cell, "font-mono text-[13px] text-muted"]}>{r.rev}</td>
+              <td class:list={[cell, "whitespace-nowrap font-mono text-[13px] text-muted"]}>{r.dates}</td>
+              <td class={cell}><strong class="font-semibold">{r.title}</strong>, {r.detail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="px-5 py-12 border-t border-line">
+    <SectionHead title="What I work with" />
+    <div class="grid gap-4.5 md:grid-cols-3">
+      {skills.map((s) => (
+        <div class="min-w-0 border border-line bg-panel p-4">
+          <h3 class="mb-2 font-display text-[17px] font-bold [font-stretch:108%]">{s.group}</h3>
+          <p class="font-mono text-[13px] leading-[1.7] text-muted">{s.tools}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="px-5 py-12 border-t border-line">
+    <SectionHead title="Resume" note="One page per kind of role" />
+    <div class="flex flex-wrap gap-2.5">
+      {resumes.map((r, i) =>
+        r.file ? (
+          <a class:list={["btn", i === 0 && "btn-primary"]} href={r.file} download>
+            {r.label}<span aria-hidden="true"> ↓</span><span class="sr-only"> (PDF)</span>
+          </a>
+        ) : (
+          <span class="btn cursor-not-allowed border-dashed text-muted" aria-disabled="true">
+            {r.label} · PDF soon
+          </span>
+        )
+      )}
+    </div>
+  </section>
+</BaseLayout>

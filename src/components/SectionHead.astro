@@ -1,0 +1,12 @@
+---
+interface Props {
+  title: string;
+  note?: string;
+}
+const { title, note } = Astro.props;
+---
+<div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1.5">
+  <h2 class="heading">{title}</h2>
+  {note && <span class="label">{note}</span>}
+  <slot />
+</div>
