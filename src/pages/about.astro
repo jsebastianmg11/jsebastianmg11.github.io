@@ -37,7 +37,7 @@ const resumes: { label: string; file?: string }[] = [
   <section class="px-5 py-12 border-t border-line">
     <div class="grid items-start gap-x-12 gap-y-8 md:grid-cols-[300px_minmax(0,1fr)]">
       <div>
-        <PhotoSlot image={portrait} alt="Portrait of Sebastian Mejia" sizes="(min-width: 880px) 300px, 220px" class="w-full max-w-[220px] md:max-w-[300px]" />
+        <PhotoSlot image={portrait} alt="Portrait of Sebastian Mejia" priority sizes="(min-width: 880px) 300px, 220px" class="w-full max-w-[220px] md:max-w-[300px]" />
         <dl class="mt-4.5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-[15px]">
           {facts.map((f) => (
             <>

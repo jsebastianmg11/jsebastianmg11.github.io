@@ -5,9 +5,10 @@ interface Props {
   image?: ImageMetadata;
   alt?: string;
   sizes?: string;
+  priority?: boolean;
   class?: string;
 }
-const { image, alt = "", sizes = "200px", class: className } = Astro.props;
+const { image, alt = "", sizes = "200px", priority = false, class: className } = Astro.props;
 ---
 <div class:list={[
   "relative aspect-[4/5]",
@@ -17,7 +18,7 @@ const { image, alt = "", sizes = "200px", class: className } = Astro.props;
   className,
 ]}>
   {image ? (
-    <Image src={image} alt={alt} widths={[200, 300, 400]} sizes={sizes} class="size-full border border-line object-cover" />
+    <Image src={image} alt={alt} widths={[200, 300, 400]} sizes={sizes} priority={priority} class="size-full border border-line object-cover" />
   ) : (
     <>
       <svg viewBox="0 0 100 110" class="w-[46%] max-w-[110px]" aria-hidden="true">
