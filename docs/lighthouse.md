@@ -21,6 +21,8 @@ phone on slow 4G). One block of rows per milestone; older rows are kept.
 | 2026-12-15 | Interactive arm (C5)     | Home       | Desktop | 100  | 100  | 100 | 100 | 0.4 s | 0.003 | 323 KiB |
 | 2026-12-15 | Arm: load on input/idle  | Home       | Mobile  | 98   | 100  | 100 | 100 | 1.1 s | 0.086 | 332 KiB |
 | 2026-12-15 | Arm: load on input/idle  | Home       | Desktop | 100  | 100  | 100 | 100 | 0.3 s | 0.003 | 323 KiB |
+| 2026-12-15 | Signal replay (B)        | Case study | Mobile  | 100  | 100  | 100 | 100 | 0.9 s | 0.023 | 182 KiB |
+| 2026-12-15 | Signal replay (B)        | Case study | Desktop | 100  | 100  | 100 | 100 | 0.2 s | 0     | 182 KiB |
 
 ## Known, accepted warnings
 
