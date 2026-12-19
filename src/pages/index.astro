@@ -8,9 +8,11 @@ import SectionHead from "../components/SectionHead.astro";
 import ShippedWork from "../components/ShippedWork.astro";
 import portrait from "../assets/portrait.jpeg";
 
+const github = "https://github.com/jsebastianmg11";
+const linkedin = "https://www.linkedin.com/in/jean-sebastian-mejia-23753a230/";
 const profiles = [
-  { href: "https://github.com/jsebastianmg11", label: "GitHub" },
-  { href: "https://www.linkedin.com/in/jean-sebastian-mejia-23753a230/", label: "LinkedIn" },
+  { href: github, label: "GitHub" },
+  { href: linkedin, label: "LinkedIn" },
 ];
 
 const proof = [
@@ -99,8 +101,8 @@ const proof = [
         <span class="label">About</span>
         <h2 class="heading mt-2 mb-3.5">From PLCs in Quindío to robot learning in Tampa.</h2>
         <p class="mb-3.5 max-w-[60ch]">
-          I studied mechatronics, spent about four years shipping software and leading a small team,
-          and I am now finishing a master's in AI. I like the place where code meets a machine that can break.
+          Mechatronics engineer with more than three years of full-stack development, including Scrum Master duties,
+          now completing an M.S. in AI. My focus is software that controls physical machines.
         </p>
         <a class="btn" href="/about">More about me</a>
       </div>
@@ -110,23 +112,13 @@ const proof = [
     <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4.5">
       <h2 class="heading max-w-[20ch]">Hiring interns for summer 2027? Let's talk.</h2>
       <div class="flex flex-wrap items-center gap-2.5">
-        <code class="font-mono text-[15px]" data-email>your.name@example.com</code>
-        <button class="btn btn-primary cursor-pointer" type="button" data-copy-email>Copy email</button>
+        <a class="btn btn-primary" href={linkedin} target="_blank" rel="noopener">
+          Message me on LinkedIn<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a class="btn" href={github} target="_blank" rel="noopener">
+          GitHub<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span>
+        </a>
       </div>
     </div>
-    <p class="mt-3 min-h-[1.5em] font-mono text-xs text-muted" role="status" data-copy-status></p>
   </section>
 </BaseLayout>
-
-<script>
-  const email = document.querySelector("[data-email]")?.textContent ?? "";
-  const status = document.querySelector("[data-copy-status]");
-  document.querySelector("[data-copy-email]")?.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      if (status) status.textContent = "Copied to clipboard.";
-    } catch {
-      if (status) status.textContent = `Copy failed. The address is ${email}`;
-    }
-  });
-</script>
