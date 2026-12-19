@@ -13,7 +13,6 @@ const { href, sheet, title, text, spec, status } = Astro.props;
   <div class="stage relative aspect-video overflow-hidden border-b border-line">
     <svg viewBox="0 0 320 180" class="absolute inset-0 size-full" aria-hidden="true"><slot /></svg>
     <span class="label absolute left-2.5 top-2">{sheet}</span>
-    <span class="absolute right-2.5 top-2 font-mono text-[11px] text-muted">hover: video loop</span>
   </div>
   <div class="flex flex-1 flex-col gap-2 p-4">
     <h3 class="font-display font-bold [font-stretch:108%] text-[19px] leading-tight">{title}</h3>

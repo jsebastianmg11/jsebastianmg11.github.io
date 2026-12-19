@@ -56,13 +56,13 @@ const proof = [
   <section class="px-5 py-12 border-t border-line">
     <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1.5">
       <h2 class="heading">Selected work</h2>
-      <a href="/work" class="font-mono text-[13px] text-link">All six projects →</a>
+      <a href="/work" class="font-mono text-[13px] text-link">All seven projects →</a>
     </div>
     <div class="grid gap-4.5 md:grid-cols-3">
       <ProjectCard href="/work/pick-and-place" sheet="Sheet 01"
         title="Pick and place cell on a Siemens S7-1500"
-        text="A 3-axis gantry fills boxes from a conveyor and holds on to the part when someone hits the emergency stop."
-        spec={["SCL state machine", "target: 20 cycles, no intervention"]}
+        text="A 3-axis gantry loads parts from a conveyor onto pallets, and holds the part when the emergency stop is pressed."
+        spec={["SCL state machine", "20 parts in a row, no intervention"]}
         status="Open case study →">
         <g fill="none" stroke="var(--draw)" stroke-width="1.4"><path d="M40 40h240M40 40v104M280 40v104" /><rect x="60" y="126" width="80" height="12" /><rect x="92" y="114" width="16" height="12" /><rect x="190" y="118" width="64" height="20" /><path d="M190 118v-8M254 118v-8" /></g>
         <g class="motion-safe:group-hover:animate-mv-x motion-safe:group-focus-visible:animate-mv-x"><g fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1"><rect x="142" y="32" width="36" height="16" /></g><g fill="none" stroke="var(--draw)" stroke-width="1.4"><path d="M160 48v46" /><path d="M150 94h20v8h-20z" /><path d="M152 102v9M168 102v9" /></g></g>
@@ -70,7 +70,7 @@ const proof = [
       <ProjectCard href="/work" sheet="Sheet 02"
         title="Robot arm kinematics library in C++"
         text="Forward and inverse kinematics for a 6-axis arm, tested against MuJoCo, and running the arm at the top of this site."
-        spec={["C++20 · WebAssembly", "target: 1,000 poses validated"]}
+        spec={["C++20 · WebAssembly"]}
         status="Planned · January 2027">
         <g fill="none" stroke="var(--draw)" stroke-width="1.4"><path d="M70 146h70" /><path d="M129 146a24 24 0 0 0-11-20" stroke-dasharray="3 3" /></g>
         <g class="origin-[105px_146px] motion-safe:group-hover:animate-mv-rot motion-safe:group-focus-visible:animate-mv-rot"><path d="M105 146L150 78L236 96" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><g fill="var(--panel2)" stroke="var(--draw)" stroke-width="1.4"><circle cx="105" cy="146" r="8" /><circle cx="150" cy="78" r="7" /><circle cx="236" cy="96" r="5" /></g></g>
@@ -79,7 +79,7 @@ const proof = [
       <ProjectCard href="/work" sheet="Sheet 03"
         title="Vision-guided pick and place in ROS 2"
         text="A depth camera finds and classifies objects, and a planned arm sorts them into bins."
-        spec={["ROS 2 · MoveIt 2 · YOLO", "target: 50 measured trials"]}
+        spec={["ROS 2 · MoveIt 2 · YOLO"]}
         status="Planned · March 2027">
         <g fill="none" stroke="var(--draw)" stroke-width="1.4"><rect x="146" y="24" width="28" height="16" /><path d="M152 40L84 140M168 40L236 140" stroke-dasharray="4 4" /><path d="M50 140h220" /><rect x="100" y="120" width="22" height="20" /><circle cx="160" cy="130" r="10" /><path d="M196 140l12-22 12 22z" /></g>
         <g class="motion-safe:group-hover:animate-mv-pulse motion-safe:group-focus-visible:animate-mv-pulse"><rect x="144" y="114" width="32" height="32" fill="none" stroke="var(--accent)" stroke-width="1.6" /><text x="180" y="112" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="10">class 2 · 0.97</text></g>
