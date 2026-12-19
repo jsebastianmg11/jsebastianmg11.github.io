@@ -23,6 +23,8 @@ phone on slow 4G). One block of rows per milestone; older rows are kept.
 | 2026-12-15 | Arm: load on input/idle  | Home       | Desktop | 100  | 100  | 100 | 100 | 0.3 s | 0.003 | 323 KiB |
 | 2026-12-15 | Signal replay (B)        | Case study | Mobile  | 100  | 100  | 100 | 100 | 0.9 s | 0.023 | 182 KiB |
 | 2026-12-15 | Signal replay (B)        | Case study | Desktop | 100  | 100  | 100 | 100 | 0.2 s | 0     | 182 KiB |
+| 2026-12-19 | Content port step 4      | Home       | Mobile  | 100  | 100  | 100 | 100 | 1.2 s | 0     | 186 KiB |
+| 2026-12-19 | Content port step 4      | Home       | Desktop | 100  | 100  | 100 | 100 | 0.4 s | 0.025 | 191 KiB |
 
 ## Known, accepted warnings
 
@@ -38,6 +40,8 @@ phone on slow 4G). One block of rows per milestone; older rows are kept.
   1.0-1.1 s), and the static drawing shows until the arm is ready. Loading only
   on interaction would give 100, but visitors who just look would never see the
   arm move. Accepted trade-off.
+  On 2026-12-19 the local Lighthouse 12 runs finished before three.js loaded
+  (186 KiB), so they show 100 without the arm; the 98-99 trade-off still applies.
 - Small layout shift (CLS about 0.02) on most pages, most likely the web fonts
   replacing the fallback font. Well under the 0.1 "good" limit; font preloading
   or matched fallback metrics can remove it later.
