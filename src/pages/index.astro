@@ -20,21 +20,21 @@ const proof = [
 <BaseLayout drawing="Home" sheet={`00 of ${sheetCount}`}>
   <div class="grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] border-b border-line">
     <section class="flex flex-col gap-5.5 px-5 pt-13 pb-9 border-b border-line md:border-b-0">
-      <span class="label">Robotics · AI · Industrial automation</span>
+      <span class="label">Robotics · AI · Software</span>
       <h1 class="font-display font-extrabold [font-stretch:112%] text-[clamp(2.375rem,5.4vw,4.25rem)] leading-[1.02] tracking-[-0.015em] text-balance">
-        I build AI for machines that <em class="not-italic shadow-[inset_0_-0.16em_0_var(--accent)]">move.</em>
+        Machines that <em class="not-italic shadow-[inset_0_-0.16em_0_var(--accent)]">move.</em> Software that ships.
       </h1>
       <p class="max-w-[46ch]">
-        Mechatronics engineer and M.S. AI student at the University of South Florida.
-        I write the control code, the robot software and the models, and I measure whether they work.
+        Mechatronics engineer and M.S. in Artificial Intelligence student at the University of South Florida,
+        with more than three years of production software experience. I build PLC control logic, robot software
+        and machine-learning models, and I verify each one with measured tests.
       </p>
       <p class="flex items-center gap-2.5 text-[15px] text-muted">
         <span class="size-2 shrink-0 rounded-full bg-ok" aria-hidden="true"></span>
-        Open to a summer 2027 internship. Graduating December 2027.
+        Seeking a summer 2027 internship in robotics software, AI or controls. Graduating December 2027.
       </p>
       <div class="flex flex-wrap gap-2.5">
         <a class="btn btn-primary" href="/work">See the work</a>
-        <a class="btn" href="/about#resume">Resume</a>
         {profiles.map((p) => (
           <a class="btn" href={p.href} target="_blank" rel="noopener">
             {p.label}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span>

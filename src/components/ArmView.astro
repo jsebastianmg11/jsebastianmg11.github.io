@@ -67,9 +67,17 @@ const joints = [
       <summary class="cursor-pointer font-mono text-xs text-link">What am I looking at?</summary>
       <p class="mt-2 max-w-[68ch]"><strong class="font-semibold text-ink">Inverse kinematics (IK)</strong> answers one question: the gripper must be at this point, so what angle does each motor need? The four joint angles shown here are the answer, recomputed about 60 times a second.</p>
       <p class="mt-2 max-w-[68ch]"><strong class="font-semibold text-ink">Solve time</strong> is how long one answer takes, in millionths of a second. <strong class="font-semibold text-ink">Position error</strong> is the distance between where the gripper was asked to be and where the arm can put it. It is 0 mm when the point can be reached. Drag the target outside the circle on the floor and the error grows, because the arm is not long enough.</p>
-      <p class="mt-2 max-w-[68ch]">The sequence above is the same pick-and-place state machine as the PLC project on sheet 01. Right now the solver is JavaScript. In a later version it is the C++ library from sheet 02, compiled to WebAssembly.</p>
+      <p class="mt-2 max-w-[68ch]">The sequence follows the same pick-and-place state machine as the PLC project on sheet 01. The solver runs in JavaScript today; it will be replaced by the C++ library from sheet 02, compiled to WebAssembly.</p>
     </details>
   </div>
+
+  <p class="flex flex-wrap items-baseline gap-x-3.5 gap-y-1 border-t border-line px-3.5 py-2.5 font-mono text-xs text-muted">
+    <span class="uppercase tracking-[0.09em] text-ink">This page is software too</span>
+    <span>Astro · TypeScript · three.js · inverse kinematics in the browser</span>
+    <a class="text-link md:ml-auto" href="https://github.com/jsebastianmg11/jsebastianmg11.github.io" target="_blank" rel="noopener">
+      Source on GitHub →<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </p>
 </div>
 
 <script>
