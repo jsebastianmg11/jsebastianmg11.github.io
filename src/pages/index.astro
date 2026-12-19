@@ -4,6 +4,8 @@ import ProjectCard from "../components/ProjectCard.astro";
 import { sheetCount } from "../data/projects";
 import PhotoSlot from "../components/PhotoSlot.astro";
 import ArmView from "../components/ArmView.astro";
+import SectionHead from "../components/SectionHead.astro";
+import ShippedWork from "../components/ShippedWork.astro";
 import portrait from "../assets/portrait.jpeg";
 
 const profiles = [
@@ -85,6 +87,10 @@ const proof = [
         <g class="motion-safe:group-hover:animate-mv-pulse motion-safe:group-focus-visible:animate-mv-pulse"><rect x="144" y="114" width="32" height="32" fill="none" stroke="var(--accent)" stroke-width="1.6" /><text x="180" y="112" fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="10">class 2 · 0.97</text></g>
       </ProjectCard>
     </div>
+  </section>
+  <section class="px-5 py-12 border-t border-line">
+    <SectionHead title="Shipped in production" note="Before robotics: software people use every day" />
+    <ShippedWork />
   </section>
   <section class="px-5 py-12 border-t border-line">
     <div class="grid items-center gap-x-10 gap-y-7 md:grid-cols-[200px_minmax(0,1fr)]">

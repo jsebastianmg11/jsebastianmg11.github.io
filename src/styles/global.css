@@ -31,10 +31,12 @@
   --animate-mv-x: mv-x 2.4s ease-in-out infinite alternate;
   --animate-mv-rot: mv-rot 2.2s ease-in-out infinite alternate;
   --animate-mv-pulse: mv-pulse 1.1s ease-in-out infinite alternate;
+  --animate-mv-lead: mv-lead 1.6s ease-in-out infinite alternate;
 
   @keyframes mv-x { from { transform: translateX(-46px); } to { transform: translateX(54px); } }
   @keyframes mv-rot { from { transform: rotate(-9deg); } to { transform: rotate(14deg); } }
   @keyframes mv-pulse { from { opacity: 0.35; } to { opacity: 1; } }
+  @keyframes mv-lead { from { transform: translateX(0); } to { transform: translateX(62px); } }
 }
 
 /* Dark v3 is the default; light only when <html data-theme="light"> (set by the toggle). */
