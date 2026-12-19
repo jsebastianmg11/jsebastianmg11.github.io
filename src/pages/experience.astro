@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHead from "../components/PageHead.astro";
+
+const intro = "Two companies, more than three years of development. Company code is private, so each entry covers the problem, my role, the design and the key decisions.";
+---
+<BaseLayout title="Experience · Sebastian Mejia" description={intro} drawing="Experience" sheet="Record">
+  <PageHead
+    label="Experience"
+    title="Software for a real business, built with a team, on deadlines."
+    intro={intro}
+  />
+</BaseLayout>

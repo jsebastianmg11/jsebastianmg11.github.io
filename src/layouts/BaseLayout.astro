@@ -14,24 +14,24 @@ interface Props {
   sheet?: string;
 }
 const {
-  title = "Sebastian Mejia · Robotics, AI and Controls",
-  description = "Robotics software, controls and AI. Every project measured, tested and explained.",
+  title = "Sebastian Mejia · Robotics, AI and Software",
+  description = "Mechatronics engineer and M.S. in Artificial Intelligence student at the University of South Florida, with more than three years of production software experience.",
   drawing = "Home",
   sheet = "—",
 } = Astro.props;
-const date = new Date().toISOString().slice(0, 7);
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
   { href: "/", label: "Home" },
   { href: "/work", label: "Work" },
+  { href: "/experience", label: "Experience" },
   { href: "/about", label: "About" },
 ];
 const titleBlock = [
   { label: "Title", value: drawing },
   { label: "Drawn", value: "J. Sebastian Mejia" },
-  { label: "Date", value: date },
+  { label: "Date", value: "2026-12" },
   { label: "Sheet", value: sheet },
-  { label: "Rev", value: "1" },
+  { label: "Rev", value: "C" },
 ];
 ---
 <html lang="en">
