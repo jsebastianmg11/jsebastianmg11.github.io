@@ -1,8 +1,8 @@
 ---
-// Paid work on the home page. On hover (or keyboard focus inside), the course site
-// switches ES/COP to EN/USD and a lead moves across the CRM board. CSS only.
-const es = "transition-opacity duration-250 group-hover:opacity-0 group-focus-within:opacity-0";
-const en = "opacity-0 transition-opacity duration-250 group-hover:opacity-100 group-focus-within:opacity-100";
+// Paid work on the home page. The course site switches ES/COP and EN/USD on its own
+// (3 s each, off with reduced motion); on hover a lead moves across the CRM board. CSS only.
+const es = "motion-safe:animate-lg-es";
+const en = "opacity-0 motion-safe:animate-lg-en";
 ---
 <article class="group grid border border-t-2 border-line border-t-accent bg-panel md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
   <div class="stage relative aspect-video overflow-hidden border-b border-line md:aspect-auto md:min-h-[300px] md:border-b-0 md:border-r">
@@ -45,7 +45,7 @@ const en = "opacity-0 transition-opacity duration-250 group-hover:opacity-100 gr
         </g>
       </g>
     </svg>
-    <span class="label absolute left-2.5 top-2">Production · 2024–2026</span>
+    <span class="label absolute left-2.5 top-2">In production</span>
   </div>
   <div class="flex min-w-0 flex-col gap-2.5 p-5.5">
     <h3 class="font-display font-bold [font-stretch:108%] text-[22px] leading-[1.25]">A training institute's website, checkout and sales CRM, all in production</h3>

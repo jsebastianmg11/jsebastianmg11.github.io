@@ -32,11 +32,16 @@
   --animate-mv-rot: mv-rot 2.2s ease-in-out infinite alternate;
   --animate-mv-pulse: mv-pulse 1.1s ease-in-out infinite alternate;
   --animate-mv-lead: mv-lead 1.6s ease-in-out infinite alternate;
+  --animate-lg-es: lg-es 6s linear infinite;
+  --animate-lg-en: lg-en 6s linear infinite;
 
   @keyframes mv-x { from { transform: translateX(-46px); } to { transform: translateX(54px); } }
   @keyframes mv-rot { from { transform: rotate(-9deg); } to { transform: rotate(14deg); } }
   @keyframes mv-pulse { from { opacity: 0.35; } to { opacity: 1; } }
   @keyframes mv-lead { from { transform: translateX(0); } to { transform: translateX(62px); } }
+  /* 3 s per language, 0.2 s cross-fade (46.67% to 50% of 6 s). */
+  @keyframes lg-es { 0%, 46.67% { opacity: 1; } 50%, 96.67% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes lg-en { 0%, 46.67% { opacity: 0; } 50%, 96.67% { opacity: 1; } 100% { opacity: 0; } }
 }
 
 /* Dark v3 is the default; light only when <html data-theme="light"> (set by the toggle). */
