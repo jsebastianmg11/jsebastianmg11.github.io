@@ -10,6 +10,8 @@ const { label, title, intro } = Astro.props;
   <slot name="top" />
   <span class="label">{label}</span>
   <h1 class="font-display font-extrabold [font-stretch:112%] text-[clamp(2rem,4.4vw,3.375rem)] leading-[1.05] tracking-[-0.01em] text-balance">{title}</h1>
-  {intro && <p class="max-w-[62ch] text-muted">{intro}</p>}
+  {Astro.slots.has("intro")
+    ? <p class="max-w-[62ch] text-muted"><slot name="intro" /></p>
+    : intro && <p class="max-w-[62ch] text-muted">{intro}</p>}
   <slot />
 </header>

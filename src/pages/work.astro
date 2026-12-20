@@ -9,9 +9,9 @@ const meta = "col-start-2 md:col-start-auto font-mono text-[13px] text-muted";
 <BaseLayout title="Work · Sebastian Mejia" description="Personal projects, built one at a time. Each finished project includes a video, the code, measured results and what failed." drawing="Drawing index" sheet="Index">
   <PageHead
     label="Drawing index"
-    title="Six projects, from the PLC to the policy."
-    intro="Each one is public, measured and documented: a video, the code, the results and what failed. I build one at a time."
+    title="Seven projects, from the PLC to the policy."
   >
+    <Fragment slot="intro">Personal projects, built one at a time. Each finished project includes a video, the code, measured results and what failed. Paid work is on the <a href="/experience">Experience</a> page.</Fragment>
     <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by field">
       <button class="btn btn-sm cursor-pointer aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg" type="button" data-filter="all" aria-pressed="true">All</button>
       {Object.entries(fieldLabels).map(([key, label]) => (
