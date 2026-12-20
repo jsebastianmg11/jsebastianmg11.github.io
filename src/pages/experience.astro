@@ -14,6 +14,12 @@ const infinityNumbers = [
   { value: "~220", text: "automated tests I wrote with pytest" },
   { value: "~3/4", text: "of the CRM's code is mine" },
 ];
+
+const builds = [
+  { title: "Course platform", text: "The whole academic offer: course, program, partner and specialty pages and a three-level mega menu. An SEO rebuild. Language and currency by country. Enrollment that completes itself after an ePayco, PayU or PayPal payment. Syllabus PDFs a visitor downloads from any course page, and diplomas, both redesigned and generated in the background. Contact, workshop and service forms with confirmation emails, and a WhatsApp button that sent visitors to the active sales agent, managed from the admin." },
+  { title: "Sales CRM", text: "A separate app over the platform's API. Lead pipeline with notes and follow-ups, payment receipts and installments, class groups created and filled automatically, transfers, instructor rates, and manager approvals. I also deployed it: Docker, nginx-proxy, Let's Encrypt, Gunicorn." },
+  { title: "The team's process", text: "Scrum Master: I ran the weekly sprint reviews, kept Jira current for everyone, had each developer define their tasks, then organized and assigned them. Product Owner for a period." },
+];
 ---
 <BaseLayout title="Experience · Sebastian Mejia" description={intro} drawing="Experience" sheet="Record">
   <PageHead
@@ -35,5 +41,29 @@ const infinityNumbers = [
   <section class="px-5 py-12 border-t border-line">
     <SectionHead title="How the system fits together" note="Simplified" />
     <InfinityArch />
+  </section>
+  <section class="px-5 py-12 border-t border-line">
+    <SectionHead title="What I built" />
+    <div class="grid gap-4.5 md:grid-cols-3">
+      {builds.map((b) => (
+        <div class="min-w-0 border border-line bg-panel p-4">
+          <h3 class="mb-2 font-display text-[17px] font-bold [font-stretch:108%]">{b.title}</h3>
+          <p class="text-[15px] text-muted">{b.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="px-5 py-12 border-t border-line">
+    <SectionHead title="Decisions, and why" />
+    <div class="prose">
+      <ul>
+        <li><strong>Programs became their own table.</strong> A program is a set of courses, but it was stored as just another row in the courses table, so prices, dates and pages for programs kept breaking. We gave programs their own table that groups courses, and migrated the content without losing translations.</li>
+        <li><strong>SEO fixed at the root.</strong> Pages were not ranking. I audited every page title, meta description and heading order (one H1, then H2 and H3), moved text into real paragraphs, translated the URLs (/es/cursos/, /en/courses/), added 301 redirects for old links and removed 404s from working pages.</li>
+        <li><strong>Language and currency follow the visitor.</strong> The site looks up the visitor's country (ipinfo, cached for 24 hours): Colombia sees Spanish and pesos, Latin America sees Spanish and dollars, everyone else English and dollars. The language then lives in the URL, so links can be shared and both versions get indexed.</li>
+        <li><strong>The CRM talks to the platform's API instead of sharing its admin.</strong> The sales team gets screens built for their day, and the platform stays the only source of truth for students and payments.</li>
+        <li><strong>PDFs that earn trust.</strong> The syllabus and diploma PDFs looked basic. I redesigned their layout and kept sections from splitting across pages; they render in Celery workers, so no one waits on them.</li>
+        <li><strong>Rules that protect the data, in the backend.</strong> One student cannot land in two groups of the same course, and a program without courses cannot take enrollments, whatever the screen sends.</li>
+      </ul>
+    </div>
   </section>
 </BaseLayout>
