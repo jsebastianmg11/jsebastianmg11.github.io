@@ -14,5 +14,6 @@ with GitHub Actions on every push to `main`.
 
 ## Performance
 
-Lighthouse 100 / 100 / 100 / 100 on all pages, mobile and desktop (2026-12-15).
+Lighthouse 100 / 100 / 100 / 100 on every page, mobile and desktop, except Home
+on mobile (98-99): the 3D arm starts on its own.
 History of every measurement: [docs/lighthouse.md](docs/lighthouse.md)
