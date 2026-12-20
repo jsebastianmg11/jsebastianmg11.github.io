@@ -1,22 +1,30 @@
 ---
-// Signal replay: a recorded PLC cycle drawn on two canvases (gantry side view + signal traces),
+// Signal replay: a recorded PLC run drawn on two canvases (gantry side view + signal traces),
 // with Play, a time slider and a jump to the emergency stop.
-// The data comes from src/data/replay-sample.ts; the drawing script is src/scripts/replay.ts.
-import { replay } from "../data/replay-sample";
+// The data comes from src/data/replay.ts; the drawing script is src/scripts/replay.ts.
+// It sits inside the case study's .prose, so it draws its own section head (h2 + label),
+// spaced like the markdown headings around it.
+import { replay } from "../data/replay";
+
+const max = Math.floor(replay.trace.T * 10) / 10; // 100.9 s, the last full 0.1 s step
 ---
 <div class="max-w-none" data-replay>
+  <div class="-mx-5 mt-9 mb-6 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1.5 border-t border-line px-5 pt-12">
+    <h2 class="heading m-0! border-0! p-0!">Replay a recorded run</h2>
+    <span class="label">TIA Portal trace · 101 s</span>
+  </div>
   <div class="border border-stage-line bg-stage">
     <canvas class="block h-[170px] w-full border-b border-line" data-replay-rig aria-label="Side view of the gantry at the selected time"></canvas>
-    <canvas class="block h-[262px] w-full" data-replay-lanes aria-label="Signals over time: state, X position, Z position, gripper, part detected, emergency stop"></canvas>
+    <canvas class="block h-[262px] w-full" data-replay-lanes aria-label="Signals over 101 seconds: state, X position, Z position, gripper, part detected, emergency stop pressed"></canvas>
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-line px-3.5 py-3">
       <button class="btn btn-primary btn-sm cursor-pointer disabled:cursor-default disabled:opacity-60" type="button" disabled data-replay-play>Play</button>
-      <input class="min-w-40 flex-1 accent-accent" type="range" min="0" max={replay.duration} step="0.02" value={replay.startAt} disabled aria-label="Time" data-replay-scrub />
+      <input class="min-w-40 flex-1 accent-accent" type="range" min="0" max={max} step="0.1" value={replay.startAt} disabled aria-label="Time" data-replay-scrub />
       <span class="min-w-[22ch] font-mono text-[13px] tabular-nums" data-replay-now></span>
       <button class="btn btn-sm cursor-pointer disabled:cursor-default disabled:opacity-60" type="button" disabled data-replay-estop>Jump to the emergency stop</button>
     </div>
   </div>
   <noscript><p class="mt-2.5 font-mono text-xs text-muted">The replay needs JavaScript.</p></noscript>
-  <p class="mt-2.5 font-mono text-xs text-muted">Drag the slider. At 10.9 s the emergency stop is pressed with a part in the air: the axes freeze and the gripper stays closed.</p>
+  <p class="mt-2.5 font-mono text-xs text-muted">Recorded from the PLC every ~20 ms, shown at 0.1 s. Three normal cycles, then at 47.8 s the emergency stop is pressed while the fourth part is being lifted: the axes freeze and the gripper holds. Reset at 60.3 s raises Z first, then homes X and Y; after Start, two more parts. Stop at 85.7 s lets the last part finish. Play runs at 4× speed.</p>
 </div>
 
 <script>
