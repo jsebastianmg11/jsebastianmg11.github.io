@@ -77,7 +77,9 @@ I commissioned every input first (the stop buttons are normally closed and two s
 
 ## What failed, and what is next
 
-This section is written last, from your own notes: the real mistakes, the timer that fired in the wrong state,
-the thing you would do differently.
+- **The first run raced through every state.** Each state wrote a new target and checked "in position" in the same scan, but that flag was still computed for the old target. Fix: set the next targets on the transition. A command and its feedback never belong to the same scan.
+- **The part sensor reports a grab that has not happened.** It turns on when the gripper reaches the part, before the gripper closes, so using it as the exit condition would lift an empty gripper. Grab and release wait on a 0.5 s timer instead.
+- **Start did nothing after I added Stop.** The Stop button is normally closed, so wired straight to the block it cleared Running every scan. Inverted signals are now handled once, at the block boundary.
+- **An emergency stop during the release stacked two parts.** The test table caught it: the slot was marked used only after the release finished. It is now marked when the gripper reaches the pallet.
 
-On a real machine, the emergency stop is a hardwired safety function and the PLC program only reacts to it.
+**Known limits.** Pallets travel close together, so the exit rollers drag a full pallet clear; a real line would add an exit sensor or a short run-on. The recipe has two slots per pallet. On a real machine the emergency stop is a hardwired safety function (safety relay or safety PLC), and the standard PLC program only reacts to it.

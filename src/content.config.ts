@@ -13,9 +13,6 @@ const projects = defineCollection({
     numbers: z
       .array(z.object({ value: z.string(), text: z.string(), note: z.string().optional() }))
       .max(3),
-    links: z
-      .object({ code: z.url().optional(), video: z.url().optional(), docs: z.url().optional() })
-      .optional(),
   }),
 });
 
