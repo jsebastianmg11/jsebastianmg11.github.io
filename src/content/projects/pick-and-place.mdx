@@ -15,12 +15,15 @@ numbers:
 
 import Flow from "../../components/Flow.astro";
 import ReplayView from "../../components/ReplayView.astro";
+import ProseHead from "../../components/ProseHead.astro";
 
 ## The problem
 
 Moving a part from A to B is the easy 80 percent. A real cell also has to stop without dropping the part, recover without dragging the gripper through the pallet, and report which step failed when a move jams or a part is lost.
 
 I commissioned every input first (the stop buttons are normally closed and two sensors are inverted), taught the positions by hand, designed the sequence as a state table on paper, and then wrote it in SCL.
+
+<ProseHead title="Replay a recorded run" label="TIA Portal trace · 101 s" />
 
 <ReplayView />
 
@@ -55,15 +58,22 @@ I commissioned every input first (the stop buttons are normally closed and two s
 - **Every move has its own 5 s watchdog.** A stuck axis or a part lost in transit stops the cell with the failing step number; a stack light shows running, idle or fault.
 - **Positions live in a recipe data block** (a UDT with a pick point and two pallet slots). Changing a slot online moves the next part with no code change or download.
 
-## Results
+<ProseHead title="Results" label="Tested in simulation, December 2026" />
+
+<div class="max-w-none overflow-x-auto" tabindex="0" role="region" aria-label="Results">
 
 | Test | Expected | Result |
 |---|---|---|
-| 20 parts in automatic | All placed, in recipe order | to run |
-| Emergency stop in each of the 9 states | Axes freeze, part is not dropped | to run |
-| Reset after an emergency stop | Z rises first, then home | to run |
-| Part removed during the grab | Fault with the step number | to run |
-| Stop pressed mid-cycle | Current part is placed, then idle | to run |
+| 20 parts in automatic from one Start | All placed, two per pallet, in slot order | Pass · counter 0 → 20 |
+| Emergency stop in every state (0–8, homing 21/22, fault 30) | Axes freeze, the part is not dropped | Pass · 11 of 11, after one fix |
+| Reset after an emergency stop | Z rises first, then X and Y home | Pass |
+| Axis stops responding mid-move | Fault after 5 s with the step number | Pass · fault at step 6 |
+| Part pulled off the gripper while carrying | Fault with the step number | Pass · fault at step 5 |
+| Stop pressed mid-cycle | Current part is placed, then idle | Pass |
+| Slot position changed online | Next part goes to the new position, no download | Pass |
+| CPU restart (STOP → RUN) | Starts in E-stop state, waits for Reset and homing | Pass |
+
+</div>
 
 ## What failed, and what is next
 

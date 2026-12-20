@@ -1,0 +1,14 @@
+---
+// A section head with a label on the right, for use inside .prose (MDX).
+// A markdown "##" cannot carry a label, so this draws the h2 itself,
+// with the same spacing and top rule as the .prose h2 rule in global.css.
+interface Props {
+  title: string;
+  label: string;
+}
+const { title, label } = Astro.props;
+---
+<div class="-mx-5 mt-9 flex max-w-none flex-wrap items-baseline justify-between gap-x-5 gap-y-1.5 border-t border-line px-5 pt-12 pb-2.5">
+  <h2 class="heading m-0! border-0! p-0!">{title}</h2>
+  <span class="label">{label}</span>
+</div>
