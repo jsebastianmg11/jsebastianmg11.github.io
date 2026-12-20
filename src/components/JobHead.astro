@@ -1,0 +1,26 @@
+---
+// Head of one job on the Experience page: company, role and dates over a yellow rule.
+interface Props {
+  company: string;
+  role: string;
+  when: string[];
+  link?: { href: string; label: string };
+  pill?: string;
+}
+const { company, role, when, link, pill } = Astro.props;
+---
+<div class="mb-4.5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2.5 border-b-2 border-accent pb-3.5">
+  <div>
+    <h2 class="font-display text-[2rem] font-bold tracking-[-0.005em] text-balance [font-stretch:112%]">{company}</h2>
+    {link && (
+      <a class="font-mono text-[13px]" href={link.href} target="_blank" rel="noopener">
+        {link.label}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    )}
+    <p class="mt-1 font-display text-lg font-semibold text-muted [font-stretch:108%]">{role}</p>
+  </div>
+  <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 font-mono text-[13px] text-muted">
+    {when.map((w) => <span>{w}</span>)}
+    {pill && <span class="whitespace-nowrap rounded-full border border-line px-2 py-0.5 text-[11px]">{pill}</span>}
+  </div>
+</div>

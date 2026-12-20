@@ -1,8 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHead from "../components/PageHead.astro";
+import JobHead from "../components/JobHead.astro";
+import NumbersBand from "../components/NumbersBand.astro";
 
 const intro = "Two companies, more than three years of development. Company code is private, so each entry covers the problem, my role, the design and the key decisions.";
+
+const infinityNumbers = [
+  { value: "334", text: "commits, the most on a team of four to five" },
+  { value: "187", text: "API endpoints I documented, with their auth rules" },
+  { value: "~220", text: "automated tests I wrote with pytest" },
+  { value: "~3/4", text: "of the CRM's code is mine" },
+];
 ---
 <BaseLayout title="Experience · Sebastian Mejia" description={intro} drawing="Experience" sheet="Record">
   <PageHead
@@ -10,4 +19,15 @@ const intro = "Two companies, more than three years of development. Company code
     title="Software for a real business, built with a team, on deadlines."
     intro={intro}
   />
+  <section class="px-5 py-12 border-t border-line">
+    <JobHead
+      company="Infinity Training Institute"
+      link={{ href: "https://infinityti.org", label: "infinityti.org" }}
+      role="Software Engineer and Scrum Master"
+      when={["Bogotá, remote", "Jan 2024 – Mar 2026"]}
+      pill="development from Jun 2024"
+    />
+    <p class="max-w-[66ch] text-lg">An online training institute that sells courses in Spanish and English. I built a large part of its course platform and most of the CRM its sales team uses every day, and I ran the team's sprints.</p>
+    <NumbersBand items={infinityNumbers} columns={4} class="mt-4.5" />
+  </section>
 </BaseLayout>

@@ -1,11 +1,12 @@
 ---
 interface Props {
   items: { value: string; text: string; note?: string }[];
+  columns?: 3 | 4;
   class?: string;
 }
-const { items, class: className } = Astro.props;
+const { items, columns = 3, class: className } = Astro.props;
 ---
-<div class:list={["grid gap-px bg-line border border-line border-t-2 border-t-accent md:grid-cols-3", className]}>
+<div class:list={["grid gap-px bg-line border border-line border-t-2 border-t-accent", columns === 4 ? "md:grid-cols-4" : "md:grid-cols-3", className]}>
   {items.map((n) => (
     <div class="min-w-0 bg-panel px-4.5 py-4">
       <b class="block font-mono text-[2.5rem] font-medium leading-[1.1] tabular-nums">{n.value}</b>
