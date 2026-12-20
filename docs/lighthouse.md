@@ -25,6 +25,8 @@ phone on slow 4G). One block of rows per milestone; older rows are kept.
 | 2026-12-15 | Signal replay (B)        | Case study | Desktop | 100  | 100  | 100 | 100 | 0.2 s | 0     | 182 KiB |
 | 2026-12-19 | Content port step 4      | Home       | Mobile  | 100  | 100  | 100 | 100 | 1.2 s | 0     | 186 KiB |
 | 2026-12-19 | Content port step 4      | Home       | Desktop | 100  | 100  | 100 | 100 | 0.4 s | 0.025 | 191 KiB |
+| 2026-12-20 | Content port step 8      | Case study | Mobile  | 100  | 100  | 100 | 100 | 1.0 s | 0.02  | 184 KiB |
+| 2026-12-20 | Content port step 8      | Case study | Desktop | 100  | 100  | 100 | 100 | 0.4 s | 0     | 188 KiB |
 
 ## Known, accepted warnings
 
