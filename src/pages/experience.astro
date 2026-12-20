@@ -66,4 +66,27 @@ const builds = [
       </ul>
     </div>
   </section>
+  <section class="px-5 py-12 border-t border-line">
+    <SectionHead title="Also at Infinity: an AI exam platform" note="Prototype · never deployed" />
+    <div class="prose">
+      <p>For certification exams I built a working prototype with FastAPI and React. Llama 3.3 graded open answers and gave step-by-step hints, with a rule-based grader as a fallback. The browser locked the exam: forced fullscreen, tab switches and blocked keys counted as strikes, and the webcam checked that a face stayed in view using OpenCV. It ran locally; the company changed plans before launch.</p>
+      <p>I am rebuilding the proctoring part in the open, with MediaPipe, as a demo you can try.</p>
+      <div class="flex flex-wrap gap-2.5"><a class="btn" href="/work">See project 07 →</a></div>
+    </div>
+  </section>
+  <section class="px-5 py-12 border-t border-line">
+    <SectionHead title="What I would do differently" />
+    <div class="prose">
+      <ul>
+        <li><strong>Small milestones instead of one perfect launch.</strong> New requests often arrived as the new top priority in the middle of a sprint, and half-finished work piled up. As Scrum Master I would now split the roadmap into small, visible milestones, agree on them with the business, and let priorities change between sprints, not inside them.</li>
+        <li><strong>Keep certificates across restarts.</strong> Our Let's Encrypt container asked for a new certificate every time it restarted. After a few restarts we hit Let's Encrypt's rate limit and I had to restore a certificate by hand. Certificates belong on a persistent volume from day one.</li>
+        <li><strong>Tests from the first week.</strong> I added the pytest suite more than a year in; earlier, it would have caught regressions we found by hand.</li>
+      </ul>
+      <div class="flex flex-wrap gap-2.5">
+        <a class="btn" href="https://infinityti.org" target="_blank" rel="noopener">
+          Visit infinityti.org<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
