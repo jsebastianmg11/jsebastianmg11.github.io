@@ -28,19 +28,32 @@ I commissioned every input first (the stop buttons are normally closed and two s
 
 <Flow
   label="State machine"
-  states={["IDLE", "WAIT", "ABOVE PICK", "DOWN", "GRAB", "UP", "ABOVE PLACE", "DOWN", "RELEASE", "UP"]}
-  highlight={["GRAB", "RELEASE"]}
-  loop="next slot"
-  exceptions={[
-    { trigger: "any state", state: "E-STOP", result: "axes freeze, gripper holds" },
-    { trigger: "step timeout", state: "FAULT", result: "stores the step number" },
+  items={[
+    { box: "0 IDLE" }, "→", { box: "1 ABOVE PICK" }, "→", { box: "2 DOWN" }, "→",
+    { box: "3 GRAB", tone: "accent" }, "→", { box: "4 UP" }, "→", { box: "5 ABOVE SLOT" }, "→",
+    { box: "6 DOWN" }, "→", { box: "7 RELEASE", tone: "accent" }, "→", { box: "8 UP" }, "→ next part",
   ]}
 />
 
-- **One state, one action, one exit condition.** Each motion state writes a set point and waits until the position is within tolerance.
-- **The emergency stop keeps the gripper closed.** Opening it would drop the part on whatever is below.
-- **Reset raises Z before moving X or Y,** so recovery can never drag the gripper through the box.
-- **Positions live in a recipe data block,** so a new box layout needs no code change.
+<Flow
+  items={[
+    "any state →", { box: "20 E-STOP", tone: "stop" }, "axes freeze, gripper holds · Reset →",
+    { box: "21 Z UP" }, "→", { box: "22 HOME X, Y" }, "→ idle",
+  ]}
+/>
+
+<Flow
+  items={[
+    "move over 5 s or part lost →", { box: "30 FAULT", tone: "stop" }, "stores the step number, waits for Reset",
+  ]}
+/>
+
+- **One state, one action, one exit condition.** A reusable axis block (FB_Axis, three instances) writes the set point and reports "in position" within a 0.05 tolerance; positions are REALs and never compared with =.
+- **Command now, check later.** Each state sets the next targets on the transition, so "in position" is never read in the same scan as the new command.
+- **The emergency stop keeps the gripper closed.** Opening it would drop the part on whatever is below. The E-stop input is normally closed, so a cut wire counts as pressed.
+- **Reset raises Z before moving X or Y,** so recovery never drags the gripper through the pallet. After a CPU restart the machine starts in the E-stop state and waits for Reset.
+- **Every move has its own 5 s watchdog.** A stuck axis or a part lost in transit stops the cell with the failing step number; a stack light shows running, idle or fault.
+- **Positions live in a recipe data block** (a UDT with a pick point and two pallet slots). Changing a slot online moves the next part with no code change or download.
 
 ## Results
 
