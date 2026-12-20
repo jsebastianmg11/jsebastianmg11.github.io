@@ -2,7 +2,6 @@
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHead from "../../components/PageHead.astro";
-import VideoSlot from "../../components/VideoSlot.astro";
 import NumbersBand from "../../components/NumbersBand.astro";
 import { projects, sheetCount } from "../../data/projects";
 
@@ -34,8 +33,7 @@ const next = projects[projects.findIndex((p) => p.sheet === entry.data.sheet) + 
     <a slot="top" href="/work" class="font-mono text-[13px] text-link">← All projects</a>
   </PageHead>
   <section class="px-5 py-12 border-t border-line">
-    <VideoSlot text="Video goes here: 60 to 90 seconds, Factory I/O and the online SCL side by side: a normal cycle, a stop, an emergency stop, a reset." />
-    <NumbersBand items={entry.data.numbers} class="mt-4.5" />
+    <NumbersBand items={entry.data.numbers} />
   </section>
   <div class="prose px-5 py-12 border-t border-line">
     <Content />

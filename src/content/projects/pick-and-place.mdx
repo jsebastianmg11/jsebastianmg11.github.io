@@ -3,17 +3,14 @@ sheet: "01"
 title: "A pick and place cell that fails safely."
 drawing: "Pick and place cell"
 label: "Sheet 01 · Controls · Siemens S7-1500"
-intro: "A 3-axis gantry takes parts from a conveyor and fills a box. The interesting part is what it does when things go wrong."
+intro: "A 3-axis gantry takes parts from a conveyor and loads them onto pallets, two per pallet. The focus is what happens when things go wrong: emergency stop, reset, jams and lost parts. Built in TIA Portal on a simulated S7-1500 (PLCSIM Advanced), with Factory I/O as the machine."
 numbers:
   - value: "20"
-    text: "cycles in a row with no intervention"
-    note: "target"
-  - value: "9"
-    text: "states tested against the emergency stop"
-    note: "target"
-  - value: "–"
-    text: "seconds to detect a jam"
-    note: "to measure"
+    text: "parts in a row from one Start, no intervention"
+  - value: "11/11"
+    text: "states pass the emergency stop test"
+  - value: "10.1 s"
+    text: "per part, measured from the PLC trace"
 ---
 
 import Flow from "../../components/Flow.astro";
@@ -21,11 +18,9 @@ import ReplayView from "../../components/ReplayView.astro";
 
 ## The problem
 
-Moving a part from A to B is the easy 80 percent. A real cell also has to stop without dropping the part,
-recover without crashing into the box, and say clearly what went wrong when a part jams.
+Moving a part from A to B is the easy 80 percent. A real cell also has to stop without dropping the part, recover without dragging the gripper through the pallet, and report which step failed when a move jams or a part is lost.
 
-I designed the sequence on paper first, then wrote it in SCL as a state machine on a simulated S7-1500,
-with Factory I/O as the machine.
+I commissioned every input first (the stop buttons are normally closed and two sensors are inverted), taught the positions by hand, designed the sequence as a state table on paper, and then wrote it in SCL.
 
 ## Replay a recorded cycle
 
