@@ -3,6 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHead from "../components/PageHead.astro";
 import JobHead from "../components/JobHead.astro";
 import NumbersBand from "../components/NumbersBand.astro";
+import SectionHead from "../components/SectionHead.astro";
+import InfinityArch from "../components/InfinityArch.astro";
 
 const intro = "Two companies, more than three years of development. Company code is private, so each entry covers the problem, my role, the design and the key decisions.";
 
@@ -29,5 +31,9 @@ const infinityNumbers = [
     />
     <p class="max-w-[66ch] text-lg">An online training institute that sells courses in Spanish and English. I built a large part of its course platform and most of the CRM its sales team uses every day, and I ran the team's sprints.</p>
     <NumbersBand items={infinityNumbers} columns={4} class="mt-4.5" />
+  </section>
+  <section class="px-5 py-12 border-t border-line">
+    <SectionHead title="How the system fits together" note="Simplified" />
+    <InfinityArch />
   </section>
 </BaseLayout>

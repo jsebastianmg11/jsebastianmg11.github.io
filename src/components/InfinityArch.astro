@@ -1,0 +1,39 @@
+---
+// Simplified architecture of the Infinity platform. On small screens the drawing keeps
+// 640 px and scrolls sideways inside its box (focusable, so the keyboard can scroll it).
+---
+<div class="stage overflow-x-auto border border-stage-line" tabindex="0" role="region" aria-label="How the system fits together">
+  <svg class="block h-auto w-full min-w-[640px]" viewBox="0 0 1000 350" role="img" aria-label="Architecture: students and the sales team reach the system over HTTPS through nginx-proxy with Let's Encrypt; the course site and the CRM both use one Django platform, which stores data in PostgreSQL, sends syllabus and diploma PDFs and email to a Celery worker, and receives payments from ePayco, PayU and PayPal. Everything runs in Docker.">
+    <defs><marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)" /></marker></defs>
+    <rect x="176" y="10" width="808" height="330" fill="none" stroke="var(--line)" stroke-dasharray="5 5" />
+    <text x="190" y="30" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">DOCKER · one server</text>
+    <g font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--ink)">
+      <g fill="none" stroke="var(--draw)" stroke-width="1.4">
+        <rect x="16" y="56" width="140" height="56" /><rect x="16" y="252" width="140" height="56" />
+        <rect x="196" y="48" width="134" height="268" />
+        <rect x="372" y="56" width="170" height="70" /><rect x="372" y="244" width="170" height="70" />
+        <rect x="586" y="104" width="210" height="150" stroke="var(--accent)" stroke-width="1.8" />
+        <rect x="832" y="48" width="138" height="56" /><rect x="832" y="146" width="138" height="72" /><rect x="832" y="252" width="138" height="72" stroke-dasharray="4 3" />
+      </g>
+      <text x="28" y="80">Students</text><text x="28" y="98" fill="var(--muted)">browser</text>
+      <text x="28" y="276">Sales team</text><text x="28" y="294" fill="var(--muted)">browser</text>
+      <text x="208" y="166">nginx-proxy</text><text x="208" y="184" fill="var(--muted)">Let's Encrypt</text><text x="208" y="202" fill="var(--muted)">HTTPS, routing</text>
+      <text x="384" y="80">Course site</text><text x="384" y="98" fill="var(--muted)">es / en, prices</text><text x="384" y="114" fill="var(--muted)">by country</text>
+      <text x="384" y="268">CRM</text><text x="384" y="286" fill="var(--muted)">Django + JS screens</text><text x="384" y="302" fill="var(--muted)">leads, groups, pay</text>
+      <text x="600" y="128">Django platform</text><text x="600" y="147" fill="var(--muted)">REST API (DRF, JWT)</text><text x="600" y="164" fill="var(--muted)">enrollment, payments</text><text x="600" y="181" fill="var(--muted)">forms, contact</text><text x="600" y="198" fill="var(--muted)">es / en, WhatsApp</text><text x="600" y="215" fill="var(--muted)">diplomas, history</text><text x="600" y="240" fill="var(--accent)">one source of truth</text>
+      <text x="844" y="72">PostgreSQL</text><text x="844" y="90" fill="var(--muted)">data</text>
+      <text x="844" y="168">Celery worker</text><text x="844" y="186" fill="var(--muted)">syllabus PDFs,</text><text x="844" y="202" fill="var(--muted)">diplomas, email</text>
+      <text x="844" y="274">Payments</text><text x="908" y="274" font-size="10" fill="var(--muted)">external</text><text x="844" y="292" fill="var(--muted)">ePayco, PayU,</text><text x="844" y="308" fill="var(--muted)">PayPal</text>
+    </g>
+    <g stroke="var(--muted)" stroke-width="1.3" fill="none" marker-end="url(#arch-arrow)">
+      <path d="M156 84H192" /><path d="M156 280H192" />
+      <path d="M330 91H368" /><path d="M330 279H368" />
+      <path d="M542 91C568 91 566 136 582 136" /><path d="M542 279C568 279 566 222 582 222" />
+      <path d="M796 140C814 140 812 76 828 76" /><path d="M796 182H828" /><path d="M832 288C812 288 816 238 800 238" />
+    </g>
+    <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">
+      <text x="548" y="330">REST + session</text>
+      <text x="690" y="330">payment → enrollment</text>
+    </g>
+  </svg>
+</div>
